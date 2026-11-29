@@ -80,7 +80,7 @@
                 width="800" height="700"
                 class="mx-auto h-auto w-full max-w-xl">
             </div>
-        </div>
+        </div>  
     </section>
 
     <section id="layanan" aria-labelledby="judul-layanan" class="scroll-mt-20 bg-white px-4 py-14 md:px-10 lg:px-28">
@@ -282,7 +282,7 @@
 <section id="testimoni" aria-labelledby="judul-testimoni" class="scroll-mt-20 px-4 py-14 md:px-10 lg:px-16">
     <h2 id="judul-testimoni" class="text-center text-3xl font-extrabold uppercase text-[#222] md:text-4xl">Kata mereka tentang Otoklix</h2>
 
-    <ul id="testi-slider" role="region" aria-label="Daftar testimoni pelanggan" tabindex="0"
+    <ul id="testi-slider" role="region" data-slider aria-label="Daftar testimoni pelanggan" tabindex="0"
         class="mt-10 flex snap-x snap-mandatory items-start gap-6 overflow-x-auto scroll-smooth [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
 
         <li class="w-[85%] shrink-0 snap-start rounded-2xl border border-slate-200 p-6 text-center sm:w-[60%] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
@@ -466,6 +466,8 @@
     </div>
 </footer>
 
+</main>
+
 <section id="chat-panel" role="dialog" aria-labelledby="chat-title"
     class="invisible fixed bottom-24 right-4 z-50 flex h-[28rem] max-h-[calc(100vh-8rem)] w-[calc(100vw-2rem)] max-w-sm translate-y-3 flex-col overflow-hidden rounded-3xl bg-white font-sans opacity-0 shadow-2xl transition-all duration-200 data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100 motion-reduce:transition-none sm:right-6">
 
@@ -509,8 +511,6 @@
     <span aria-hidden="true" class="absolute bottom-0.5 right-0.5 h-4 w-4 rounded-full border-2 border-white bg-green-500"></span>
 </button>
 
-</main>
-
     <script>
         const btn = document.getElementById('menu-btn');
         const menu = document.getElementById('menu');
@@ -549,67 +549,41 @@
         document.getElementById('next').addEventListener('click', () => slider.scrollBy({ left: step() }));
         document.getElementById('prev').addEventListener('click', () => slider.scrollBy({ left: -step() }));
 
-        document.querySelectorAll('[data-slider]').forEach(list => {
+        function setupDots(list) {
             const dots = list.nextElementSibling;
-            const items = [...list.children];
+            const build = () => {
+                const items = [...list.children];
+                const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+                const stepW = items[0].offsetWidth + gap;
+                const visible = Math.max(1, Math.floor((list.clientWidth + gap) / stepW + 0.01));
+                const pages = Math.max(1, items.length - visible + 1);
 
-            items.forEach((_, i) => {
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.setAttribute('aria-label', `Tampilkan kartu ${i + 1}`);
-                b.className = 'h-2 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none';
-                b.addEventListener('click', () => list.scrollTo({ left: items[i].offsetLeft, behavior: 'smooth' }));
-                dots.appendChild(b);
-            });
+                dots.innerHTML = '';
+                for (let i = 0; i < pages; i++) {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.setAttribute('aria-label', `Tampilkan item ${i + 1}`);
+                    b.className = 'h-2.5 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none';
+                    b.onclick = () => list.scrollTo({ left: i * stepW, behavior: 'smooth' });
+                    dots.appendChild(b);
+                }
 
-            const update = () => {
-                const i = Math.round(list.scrollLeft / (items[0].offsetWidth + 16));
-                [...dots.children].forEach((b, n) => {
-                    b.classList.toggle('w-6', n === i);
-                    b.classList.toggle('bg-[#002EB4]', n === i);
-                    b.classList.toggle('w-2', n !== i);
-                    b.classList.toggle('bg-slate-300', n !== i);
-                });
+                const update = () => {
+                    const cur = Math.min(pages - 1, Math.round(list.scrollLeft / stepW));
+                    [...dots.children].forEach((b, n) => {
+                        b.classList.toggle('w-8', n === cur);
+                        b.classList.toggle('bg-[#0033B8]', n === cur);
+                        b.classList.toggle('w-2.5', n !== cur);
+                        b.classList.toggle('bg-slate-300', n !== cur);
+                    });
+                };
+                list.onscroll = update;
+                update();
             };
-            list.addEventListener('scroll', update, { passive: true });
-            update();
-        });
-
-        const tSlider = document.getElementById('testi-slider');
-        const tDots = document.getElementById('testi-dots');
-
-        function buildTestiDots() {
-            const items = [...tSlider.children];
-            const gap = parseFloat(getComputedStyle(tSlider).columnGap) || 0;
-            const step = items[0].offsetWidth + gap;
-            const visible = Math.max(1, Math.floor((tSlider.clientWidth + gap) / step + 0.01));
-            const pages = Math.max(1, items.length - visible + 1);
-
-            tDots.innerHTML = '';
-            for (let i = 0; i < pages; i++) {
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.setAttribute('aria-label', `Tampilkan testimoni mulai nomor ${i + 1}`);
-                b.className = 'h-3 rounded-full transition-all duration-300 focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none';
-                b.addEventListener('click', () => tSlider.scrollTo({ left: i * step, behavior: 'smooth' }));
-                tDots.appendChild(b);
-            }
-
-            const update = () => {
-                const current = Math.min(pages - 1, Math.round(tSlider.scrollLeft / step));
-                    [...tDots.children].forEach((b, n) => {
-                    const active = n === current;
-                    b.classList.toggle('w-8', active);
-                    b.classList.toggle('bg-[#0033B8]', active);
-                    b.classList.toggle('w-3', !active);
-                    b.classList.toggle('bg-slate-300', !active);
-                });
-            };
-            tSlider.onscroll = update;
-            update();
+            build();
+            addEventListener('resize', build);
         }
-        buildTestiDots();
-        window.addEventListener('resize', buildTestiDots);
+        document.querySelectorAll('[data-slider]').forEach(setupDots);
 
         const chatBtn = document.getElementById('chat-btn');
         const chatPanel = document.getElementById('chat-panel');
@@ -636,19 +610,15 @@
             e.preventDefault();
             const nama = document.getElementById('chat-name').value.trim();
             const wa = document.getElementById('chat-wa').value.trim();
-            chatError.classList.add('hidden');
-
-        if (!nama) { chatError.textContent = 'Nama wajib diisi.'; }
-        else if (!/^08\d{8,12}$/.test(wa)) { chatError.textContent = 'Nomor WA harus diawali 08 dan terdiri dari 10-14 angka.'; }
-        if (chatError.textContent && (!nama || !/^08\d{8,12}$/.test(wa))) {
-            chatError.classList.remove('hidden');
-            return;
-        }
-
-        chatForm.classList.add('hidden');
-        chatDone.textContent = `Terima kasih, ${nama}! Hanya untuk simulasi.`;
-        chatDone.classList.remove('hidden');
-    }); 
+            const err = !nama ? 'Nama wajib diisi.'
+                : !/^08\d{8,12}$/.test(wa) ? 'Nomor WA harus diawali 08 dan terdiri dari 10-14 angka.' : '';
+            chatError.textContent = err;
+            chatError.classList.toggle('hidden', !err);
+            if (err) return;
+            chatForm.classList.add('hidden');
+            chatDone.textContent = `Terima kasih, ${nama}! Hanya untuk simulasi.`;
+            chatDone.classList.remove('hidden');
+        }); 
     </script>
 </body>
 </html>
