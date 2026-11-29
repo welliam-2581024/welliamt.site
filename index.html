@@ -1,12 +1,72 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Otoklix</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Otoklix</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
-  <h1 class="text-3xl font-bold">Tes Tailwind</h1>
+
+<body class="bg-white font-['Poppins',sans-serif] text-slate-800 antialiased">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-[#002EB4]">Lewati ke konten utama</a>
+
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:py-4">
+        <a href="#beranda" class="rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
+            <img src="images/logo.svg" alt="Logo Otoklix" width="140" height="36" class="h-9 w-auto">
+        </a>
+
+        <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"
+            class="rounded-md p-2 text-[#002EB4] hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none md:hidden">
+            <span class="sr-only">Buka menu navigasi</span>
+            <svg aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <nav id="menu" aria-label="Navigasi utama" class="hidden md:block">
+            <ul class="absolute left-0 right-0 top-full flex flex-col gap-1 border-b border-slate-200 bg-white px-4 py-3 md:static md:flex-row md:items-center md:gap-12 md:border-0 md:p-0">
+                <li>
+                    <a href="#layanan" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Flagship</a>
+                </li>
+                <li>
+                    <a href="#testimoni" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Blog</a>
+                </li>
+                <li class="group relative">
+                    <button type="button" aria-haspopup="true"
+                        class="flex w-full items-center gap-2 rounded px-2 py-2 text-[15px] font-semibold text-slate-900 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
+                        Korporat
+                        <svg aria-hidden="true" class="h-4 w-4 text-[#002EB4] transition group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <ul class="pl-4 md:invisible md:absolute md:left-0 md:top-full md:min-w-52 md:rounded-lg md:border md:border-slate-200 md:bg-white md:p-2 md:opacity-0 md:shadow-lg md:transition md:group-hover:visible md:group-hover:opacity-100 md:group-focus-within:visible md:group-focus-within:opacity-100">
+                        <li><a href="#keunggulan" class="block rounded px-3 py-2 text-sm font-medium text-slate-800 hover:bg-blue-50 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Otoklix for Business</a></li>
+                        <li><a href="#faq" class="block rounded px-3 py-2 text-sm font-medium text-slate-800 hover:bg-blue-50 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Otoklix Warranty</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#tentang" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Tentang</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="main"></main>
+
+    <script>
+        const btn = document.getElementById('menu-btn');
+        const menu = document.getElementById('menu');
+        btn.addEventListener('click', () => {
+            const open = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!open));
+            menu.classList.toggle('hidden');
+        });
+        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            if (window.innerWidth < 768) { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }
+        }));
+    </script>
 </body>
 </html>
