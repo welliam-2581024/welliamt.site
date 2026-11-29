@@ -278,6 +278,47 @@
             class="order-first mx-auto h-auto w-full max-w-md md:order-none lg:max-w-xl">
     </div>
 </section>
+
+<section id="testimoni" aria-labelledby="judul-testimoni" class="scroll-mt-20 px-4 py-14 md:px-10 lg:px-16">
+    <h2 id="judul-testimoni" class="text-center text-3xl font-extrabold uppercase text-[#222] md:text-4xl">Kata mereka tentang Otoklix</h2>
+
+    <ul id="testi-slider" role="region" aria-label="Daftar testimoni pelanggan" tabindex="0"
+        class="mt-10 flex snap-x snap-mandatory items-start gap-6 overflow-x-auto scroll-smooth [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
+
+        <li class="w-[85%] shrink-0 snap-start rounded-2xl border border-slate-200 p-6 text-center sm:w-[60%] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
+            <img src="images/Ferdian_Andriano.webp" alt="Foto Ferdian Andriano" width="420" height="200" loading="lazy" class="h-48 w-full rounded-2xl object-cover object-top">
+            <h3 class="mt-6 text-lg tracking-wide text-[#0033B8]">Ferdian Andriano</h3>
+            <p class="mt-3 tracking-wide text-[#6b6b8a]">Voxy - Jakarta</p>
+            <blockquote class="mt-4 text-[17px] leading-8 tracking-wide text-[#6b6b8a]">Otoklix keren banget! Fast booking, fast payment. Saya bakal share ke temen-temen biar semua servis di Otoklix dan bisa dapat promonya!</blockquote>
+            <p role="img" aria-label="Penilaian 5 dari 5 bintang" class="mt-6 text-3xl tracking-[0.25em] text-[#FACC15]">★★★★★</p>
+        </li>
+
+        <li class="w-[85%] shrink-0 snap-start rounded-2xl border border-slate-200 p-6 text-center sm:w-[60%] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
+            <img src="images/Gunawan.webp" alt="Foto Gunawan" width="420" height="200" loading="lazy" class="h-48 w-full rounded-2xl object-cover object-top">
+            <h3 class="mt-6 text-lg tracking-wide text-[#0033B8]">Gunawan</h3>
+            <p class="mt-3 tracking-wide text-[#6b6b8a]">Driver - PT. Bank Rakyat Indonesia, Tbk</p>
+            <blockquote class="mt-4 text-[17px] leading-8 tracking-wide text-[#6b6b8a]">Sangat memuaskan hasil servis di Otoklix. Apalagi untuk servis truk mesin dan AC-nya, kembali seperti baru lagi!</blockquote>
+            <p role="img" aria-label="Penilaian 5 dari 5 bintang" class="mt-6 text-3xl tracking-[0.25em] text-[#FACC15]">★★★★★</p>
+        </li>
+
+        <li class="w-[85%] shrink-0 snap-start rounded-2xl border border-slate-200 p-6 text-center sm:w-[60%] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
+            <img src="images/Ferian_Adiputra.webp" alt="Foto Ferian Adiputra" width="420" height="200" loading="lazy" class="h-48 w-full rounded-2xl object-cover object-top">
+            <h3 class="mt-6 text-lg tracking-wide text-[#0033B8]">Ferian Adiputra</h3>
+            <p class="mt-3 tracking-wide text-[#6b6b8a]">Driver Gocar - Bekasi</p>
+            <blockquote class="mt-4 text-[17px] leading-8 tracking-wide text-[#6b6b8a]">Otoklix mantap. Ke bengkel jadi gak khawatir ditembak harga tinggi. Bayarnya bisa cashless juga, keren!</blockquote>
+            <p role="img" aria-label="Penilaian 5 dari 5 bintang" class="mt-6 text-3xl tracking-[0.25em] text-[#FACC15]">★★★★★</p>
+        </li>
+
+        <li class="w-[85%] shrink-0 snap-start rounded-2xl border border-slate-200 p-6 text-center sm:w-[60%] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
+            <img src="images/Yuniardi_Jatmika.webp" alt="Foto Yuniardi Jatmika S." width="420" height="200" loading="lazy" class="h-48 w-full rounded-2xl object-cover object-top">
+            <h3 class="mt-6 text-lg tracking-wide text-[#0033B8]">Yuniardi Jatmika S.</h3>
+            <p class="mt-3 tracking-wide text-[#6b6b8a]">Jakarta</p>
+            <blockquote class="mt-4 text-[17px] leading-8 tracking-wide text-[#6b6b8a]">Servis mobil sampe tuntas dan bebas biaya tersembunyi ya cuma di Otoklix. Bookingnya juga gampang. Thanks, Otoklix. Sukses terus.</blockquote>
+            <p role="img" aria-label="Penilaian 5 dari 5 bintang" class="mt-6 text-3xl tracking-[0.25em] text-[#FACC15]">★★★★★</p>
+        </li>
+    </ul>
+    <div id="testi-dots" class="mt-8 flex justify-center gap-2"></div>
+</section>
 </main>
 
     <script>
@@ -344,6 +385,42 @@
             update();
         });
 
+        // Slider testimoni: titik indikator sesuai jumlah posisi geser
+        const tSlider = document.getElementById('testi-slider');
+        const tDots = document.getElementById('testi-dots');
+
+        function buildTestiDots() {
+            const items = [...tSlider.children];
+            const gap = parseFloat(getComputedStyle(tSlider).columnGap) || 0;
+            const step = items[0].offsetWidth + gap;
+            const visible = Math.max(1, Math.floor((tSlider.clientWidth + gap) / step + 0.01));
+            const pages = Math.max(1, items.length - visible + 1);
+
+            tDots.innerHTML = '';
+            for (let i = 0; i < pages; i++) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', `Tampilkan testimoni mulai nomor ${i + 1}`);
+                b.className = 'h-3 rounded-full transition-all duration-300 focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none';
+                b.addEventListener('click', () => tSlider.scrollTo({ left: i * step, behavior: 'smooth' }));
+                tDots.appendChild(b);
+            }
+
+            const update = () => {
+                const current = Math.min(pages - 1, Math.round(tSlider.scrollLeft / step));
+                    [...tDots.children].forEach((b, n) => {
+                    const active = n === current;
+                    b.classList.toggle('w-8', active);
+                    b.classList.toggle('bg-[#0033B8]', active);
+                    b.classList.toggle('w-3', !active);
+                    b.classList.toggle('bg-slate-300', !active);
+                });
+            };
+            tSlider.onscroll = update;
+            update();
+        }
+        buildTestiDots();
+        window.addEventListener('resize', buildTestiDots);
     </script>
 </body>
 </html>
