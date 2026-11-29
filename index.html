@@ -456,7 +456,7 @@
         </address>
     </div>
 
-    <div class="mt-10 flex flex-col items-center gap-3 border-t border-[#ececf2] py-6 text-center lg:grid lg:grid-cols-[3fr_2fr_3fr] lg:items-center lg:gap-x-24 lg:text-left">
+    <div class="mt-10 flex flex-col items-center gap-3 border-t border-[#ececf2] pb-24 pt-6 lg:pb-6 text-center lg:grid lg:grid-cols-[3fr_2fr_3fr] lg:items-center lg:gap-x-24 lg:text-left">
         <p class="order-2 font-bold tracking-wide text-[#222] lg:order-1"><span class="hidden lg:inline">Copyright </span>©Otoklix 2020 - 2026</p>
         <p class="order-1 tracking-wide text-[#6b6b8a] lg:order-2">
             <a href="https://otoklix.com/account/terms-conditions" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Syarat &amp; Ketentuan</a>
@@ -465,6 +465,49 @@
         </p>
     </div>
 </footer>
+
+<section id="chat-panel" role="dialog" aria-labelledby="chat-title"
+    class="invisible fixed bottom-24 right-4 z-50 flex h-[28rem] max-h-[calc(100vh-8rem)] w-[calc(100vw-2rem)] max-w-sm translate-y-3 flex-col overflow-hidden rounded-3xl bg-white font-sans opacity-0 shadow-2xl transition-all duration-200 data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100 motion-reduce:transition-none sm:right-6">
+
+    <div class="flex items-center justify-between bg-[#2563EB] px-5 py-4 text-white">
+        <div>
+            <h2 id="chat-title" class="text-lg font-semibold">Otoklix</h2>
+            <p class="flex items-center gap-2 text-sm"><span aria-hidden="true" class="h-2.5 w-2.5 rounded-full bg-green-400"></span>Online</p>
+        </div>
+        <div class="flex items-center gap-4">
+            <svg aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <button id="chat-close" type="button" aria-label="Tutup chat" class="rounded p-1 hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none">
+                <svg aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5">
+        <form id="chat-form" novalidate class="space-y-4">
+            <div>
+                <label for="chat-name" class="text-sm font-medium text-slate-600">Nama *</label>
+                <input id="chat-name" name="nama" type="text" required autocomplete="name" placeholder="Your name"
+                class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-800 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/30 focus:outline-none">
+            </div>
+            <div>
+                <label for="chat-wa" class="text-sm font-medium text-slate-600">Nomor WA *</label>
+                <input id="chat-wa" name="wa" type="tel" inputmode="tel" required autocomplete="tel" placeholder="08"
+                class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-800 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/30 focus:outline-none">
+            </div>
+            <p id="chat-error" role="alert" class="hidden text-sm text-red-600"></p>
+            <button type="submit" class="w-full rounded-xl bg-[#2563EB] py-3 font-semibold text-white transition hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:outline-none">Start Chat</button>
+        </form>
+        <div id="chat-done" role="status" class="hidden rounded-xl bg-blue-50 p-4 text-sm leading-6 text-slate-700"></div>
+    </div>
+</section>
+
+<button id="chat-btn" type="button" aria-expanded="false" aria-controls="chat-panel"
+    class="fixed bottom-4 right-4 z-50 flex h-16 w-16 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-xl transition hover:bg-blue-700 focus-visible:ring-4 focus-visible:ring-blue-300 focus-visible:outline-none sm:right-6">
+    <span class="sr-only">Buka chat dengan Otoklix</span>
+    <svg id="icon-chat" aria-hidden="true" class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
+    <svg id="icon-x" aria-hidden="true" class="hidden h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    <span aria-hidden="true" class="absolute bottom-0.5 right-0.5 h-4 w-4 rounded-full border-2 border-white bg-green-500"></span>
+</button>
 
 </main>
 
@@ -567,6 +610,46 @@
         }
         buildTestiDots();
         window.addEventListener('resize', buildTestiDots);
+
+        // Widget chat (simulasi untuk tugas: data tidak dikirim ke mana pun)
+        const chatBtn = document.getElementById('chat-btn');
+        const chatPanel = document.getElementById('chat-panel');
+        const chatForm = document.getElementById('chat-form');
+        const chatError = document.getElementById('chat-error');
+        const chatDone = document.getElementById('chat-done');
+
+        function setChat(open) {
+            chatPanel.dataset.open = String(open);
+            chatBtn.setAttribute('aria-expanded', String(open));
+            document.getElementById('icon-chat').classList.toggle('hidden', open);
+            document.getElementById('icon-x').classList.toggle('hidden', !open);
+            chatBtn.querySelector('.sr-only').textContent = open ? 'Tutup chat dengan Otoklix' : 'Buka chat dengan Otoklix';
+            if (open && !chatForm.classList.contains('hidden')) setTimeout(() => document.getElementById('chat-name').focus(), 200);
+        }
+
+        chatBtn.addEventListener('click', () => setChat(chatPanel.dataset.open !== 'true'));
+        document.getElementById('chat-close').addEventListener('click', () => { setChat(false); chatBtn.focus(); });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && chatPanel.dataset.open === 'true') { setChat(false); chatBtn.focus(); }
+        });
+
+        chatForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const nama = document.getElementById('chat-name').value.trim();
+            const wa = document.getElementById('chat-wa').value.trim();
+            chatError.classList.add('hidden');
+
+        if (!nama) { chatError.textContent = 'Nama wajib diisi.'; }
+        else if (!/^08\d{8,12}$/.test(wa)) { chatError.textContent = 'Nomor WA harus diawali 08 dan terdiri dari 10-14 angka.'; }
+        if (chatError.textContent && (!nama || !/^08\d{8,12}$/.test(wa))) {
+            chatError.classList.remove('hidden');
+            return;
+        }
+
+        chatForm.classList.add('hidden');
+        chatDone.textContent = `Terima kasih, ${nama}! Hanya untuk simulasi.`;
+        chatDone.classList.remove('hidden');
+    }); 
     </script>
 </body>
 </html>
