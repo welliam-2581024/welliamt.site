@@ -95,6 +95,27 @@
         menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
             if (window.innerWidth < 768) { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }
         }));
+
+        const rotator = document.getElementById('rotator');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const total = rotator.children.length;
+        let idx = 0;
+
+        if (!reduceMotion) {
+            setInterval(() => {
+                idx++;
+                rotator.style.transform = `translateY(-${(idx * 100) / total}%)`;
+                if (idx === total - 1) {
+                    setTimeout(() => {
+                        rotator.style.transition = 'none';
+                        rotator.style.transform = 'translateY(0)';
+                        idx = 0;
+                        rotator.offsetHeight;
+                        rotator.style.transition = '';
+                    }, 500);
+                }
+            }, 2500);
+        }
     </script>
 </body>
 </html>
