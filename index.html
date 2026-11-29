@@ -96,7 +96,7 @@
                 class="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
                 <li class="shrink-0 basis-[80%] snap-start sm:basis-[calc((100%-0.75rem)/2)] lg:basis-[calc((100%-2.25rem)/4)]">
                     <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-slate-200 to-slate-400">
-                        <img src="images/oli.jpeg" alt="" loading="lazy" class="absolute right-0 top-0 h-full w-3/5 object-cover">
+                        <img src="images/Oli.jpeg" alt="" loading="lazy" class="absolute right-0 top-0 h-full w-3/5 object-cover">
                         <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-white from-35% via-white/70 via-55% to-transparent"></div>
                         <div class="relative flex h-full flex-col p-4 md:p-5">
                             <h3 class="text-xl font-bold text-[#4b4b6b]">Oli</h3>
@@ -124,7 +124,7 @@
 
                 <li class="shrink-0 basis-[80%] snap-start sm:basis-[calc((100%-0.75rem)/2)] lg:basis-[calc((100%-2.25rem)/4)]">
                     <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-slate-200 to-slate-400">
-                        <img src="images/TuneUp.jpeg" alt="" loading="lazy" class="absolute right-0 top-0 h-full w-3/5 object-cover">
+                        <img src="images/Tuneup.jpeg" alt="" loading="lazy" class="absolute right-0 top-0 h-full w-3/5 object-cover">
                         <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-white from-35% via-white/70 via-55% to-transparent"></div>
                         <div class="relative flex h-full flex-col p-4 md:p-5">
                             <h3 class="text-xl font-bold text-[#4b4b6b]">Tune Up</h3>
@@ -319,6 +319,19 @@
     </ul>
     <div id="testi-dots" class="mt-8 flex justify-center gap-2"></div>
 </section>
+
+<section aria-labelledby="judul-liputan" class="bg-[#F3F5FB] px-4 py-12 md:px-10 md:py-16 lg:px-28">
+    <h2 id="judul-liputan" class="text-center text-xl font-semibold uppercase tracking-wide text-[#6b6b8a] md:text-3xl">Diliput oleh</h2>
+
+    <ul class="mx-auto mt-8 flex max-w-5xl flex-wrap items-center justify-center gap-x-6 gap-y-5 md:mt-10 md:justify-between md:gap-x-10">
+        <li><img src="images/forbes.png" alt="Forbes" height="36" loading="lazy" class="h-6 w-auto md:h-9"></li>
+        <li><img src="images/kompas.png" alt="Kompas" height="36" loading="lazy" class="h-6 w-auto md:h-9"></li>
+        <li><img src="images/kumparan.png" alt="kumparan" height="36" loading="lazy" class="h-6 w-auto md:h-9"></li>
+        <li><img src="images/techinasia.png" alt="Tech in Asia" height="36" loading="lazy" class="h-5 w-auto md:h-8"></li>
+        <li><img src="images/tempo.png" alt="Tempo" height="36" loading="lazy" class="h-6 w-auto md:h-9"></li>
+    </ul>
+</section>
+
 </main>
 
     <script>
@@ -385,7 +398,6 @@
             update();
         });
 
-        // Slider testimoni: titik indikator sesuai jumlah posisi geser
         const tSlider = document.getElementById('testi-slider');
         const tDots = document.getElementById('testi-dots');
 
