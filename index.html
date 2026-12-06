@@ -17,8 +17,8 @@
 
 <header class="sticky top-0 z-40 border-b border-slate-200 bg-white">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:py-4">
-        <a href="#beranda" class="rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
-            <img src="images/logo.svg" alt="Logo Otoklix" width="140" height="36" class="h-9 w-auto">
+        <a href="index.html" class="rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
+            <img src="images/logo.svg" alt="Logo Otoklix, ke halaman utama" width="140" height="36" class="h-9 w-auto">
         </a>
 
         <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"
@@ -28,26 +28,23 @@
         </button>
 
         <nav id="menu" aria-label="Navigasi utama" class="hidden md:block">
-            <ul class="absolute left-0 right-0 top-full flex flex-col gap-1 border-b border-slate-200 bg-white px-4 py-3 md:static md:flex-row md:items-center md:gap-12 md:border-0 md:p-0">
-                <li>
-                    <a href="#layanan" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Flagship</a>
-                </li>
-                <li>
-                    <a href="#testimoni" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Blog</a>
-                </li>
+            <ul class="absolute left-0 right-0 top-full flex flex-col gap-1 border-b border-slate-200 bg-white px-4 py-3 md:static md:flex-row md:items-center md:gap-6 md:border-0 md:p-0 lg:gap-10">
+                <!-- Beri aria-current="page" pada tautan halaman yang sedang dibuka -->
+                <li><a href="index.html" aria-current="page" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 underline-offset-8 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none aria-[current=page]:text-[#002EB4] aria-[current=page]:underline aria-[current=page]:decoration-2">Beranda</a></li>
+                <li><a href="biodata.html" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 underline-offset-8 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none aria-[current=page]:text-[#002EB4] aria-[current=page]:underline aria-[current=page]:decoration-2">Biodata</a></li>
+                <li><a href="contact_us.html" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 underline-offset-8 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none aria-[current=page]:text-[#002EB4] aria-[current=page]:underline aria-[current=page]:decoration-2">Contact Us</a></li>
+                <li><a href="posts.html" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 underline-offset-8 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none aria-[current=page]:text-[#002EB4] aria-[current=page]:underline aria-[current=page]:decoration-2">Posts</a></li>
+                <li><a href="freepage.html" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 underline-offset-8 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none aria-[current=page]:text-[#002EB4] aria-[current=page]:underline aria-[current=page]:decoration-2">Free Page</a></li>
                 <li class="group relative">
                     <button type="button" aria-haspopup="true"
                         class="flex w-full items-center gap-2 rounded px-2 py-2 text-[15px] font-semibold text-slate-900 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
-                        Korporat
+                        Kampus
                         <svg aria-hidden="true" class="h-4 w-4 text-[#002EB4] transition group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
                     </button>
-                    <ul class="pl-4 md:invisible md:absolute md:left-0 md:top-full md:min-w-52 md:rounded-lg md:border md:border-slate-200 md:bg-white md:p-2 md:opacity-0 md:shadow-lg md:transition md:group-hover:visible md:group-hover:opacity-100 md:group-focus-within:visible md:group-focus-within:opacity-100">
-                        <li><a href="#keunggulan" class="block rounded px-3 py-2 text-sm font-medium text-slate-800 hover:bg-blue-50 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Otoklix for Business</a></li>
-                        <li><a href="#faq" class="block rounded px-3 py-2 text-sm font-medium text-slate-800 hover:bg-blue-50 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Otoklix Warranty</a></li>
+                    <ul class="pl-4 md:invisible md:absolute md:right-0 md:top-full md:min-w-52 md:rounded-lg md:border md:border-slate-200 md:bg-white md:p-2 md:opacity-0 md:shadow-lg md:transition md:group-hover:visible md:group-hover:opacity-100 md:group-focus-within:visible md:group-focus-within:opacity-100">
+                        <li><a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="block rounded px-3 py-2 text-sm font-medium text-slate-800 hover:bg-blue-50 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">FTI UNAI<span class="sr-only"> (tab baru)</span></a></li>
+                        <li><a href="https://www.unai.edu/" target="_blank" rel="noopener noreferrer" class="block rounded px-3 py-2 text-sm font-medium text-slate-800 hover:bg-blue-50 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Website UNAI<span class="sr-only"> (tab baru)</span></a></li>
                     </ul>
-                </li>
-                <li>
-                    <a href="#tentang" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Tentang</a>
                 </li>
             </ul>
         </nav>
@@ -57,30 +54,28 @@
 <main id="main">
     <section id="beranda" aria-labelledby="judul-hero" class="px-4 py-10 md:px-10 lg:px-28 lg:py-20">
         <div class="grid items-center gap-12 lg:grid-cols-2">
-
-            <div>
-                <h1 id="judul-hero" class="text-4xl font-bold leading-tight text-[#0f0f2d] md:text-6xl lg:text-7xl">Servis Mobil to The Next Level dengan Otoklix!</h1>
-                <p class="sr-only">Kualitas bengkel resmi, pengingat servis otomatis, harga transparan</p>
-                <div aria-hidden="true" class="mt-8 h-9 overflow-hidden text-xl font-bold uppercase text-[#002EB4] md:h-12 md:text-3xl">
-                    <div id="rotator" class="transition-transform duration-500 ease-in-out motion-reduce:transition-none">
-                        <div class="flex h-9 items-center md:h-12">Pengingat servis otomatis</div>
-                        <div class="flex h-9 items-center md:h-12">Harga transparan</div>
-                        <div class="flex h-9 items-center md:h-12">Kualitas bengkel resmi</div>
-                        <div class="flex h-9 items-center md:h-12">Pengingat servis otomatis</div>
+                <div>
+                    <h1 id="judul-hero" class="text-4xl font-bold leading-tight text-[#0f0f2d] md:text-6xl lg:text-7xl">Servis Mobil to The Next Level dengan Otoklix!</h1>
+                    <p class="sr-only">Kualitas bengkel resmi, pengingat servis otomatis, harga transparan</p>
+                    <div aria-hidden="true" class="mt-8 h-9 overflow-hidden text-xl font-bold uppercase text-[#002EB4] md:h-12 md:text-3xl">
+                        <div id="rotator" class="transition-transform duration-500 ease-in-out motion-reduce:transition-none">
+                            <div class="flex h-9 items-center md:h-12">Pengingat servis otomatis</div>
+                            <div class="flex h-9 items-center md:h-12">Harga transparan</div>
+                            <div class="flex h-9 items-center md:h-12">Kualitas bengkel resmi</div>
+                            <div class="flex h-9 items-center md:h-12">Pengingat servis otomatis</div>
+                        </div>
+                    </div>
+                    <div class="mt-8 max-w-2xl rounded-2xl border border-slate-200 p-6 transition duration-300 hover:border-orange-300 hover:shadow-lg md:p-8">
+                        <h2 class="text-xl font-semibold text-[#0f0f2d]">Mobil Kamu Bermasalah?</h2>
+                        <p class="mt-4 font-semibold text-[#0f0f2d]">Dapatkan solusi terbaiknya bersama OtoBuddy.</p>
+                        <a href="#kontak" class="mt-6 block rounded-md bg-[#FF6B00] py-4 text-center font-semibold text-white transition duration-300 hover:bg-[#C24100] focus-visible:ring-2 focus-visible:ring-[#C24100] focus-visible:ring-offset-2 focus-visible:outline-none">Hubungi Kami</a>
                     </div>
                 </div>
-                <div class="mt-8 max-w-2xl rounded-2xl border border-slate-200 p-6 transition duration-300 hover:border-orange-300 hover:shadow-lg md:p-8">
-                    <h2 class="text-xl font-semibold text-[#0f0f2d]">Mobil Kamu Bermasalah?</h2>
-                    <p class="mt-4 font-semibold text-[#0f0f2d]">Dapatkan solusi terbaiknya bersama OtoBuddy.</p>
-                    <a href="#kontak" class="mt-6 block rounded-md bg-[#FF6B00] py-4 text-center font-semibold text-white transition duration-300 hover:bg-[#C24100] focus-visible:ring-2 focus-visible:ring-[#C24100] focus-visible:ring-offset-2 focus-visible:outline-none">Hubungi Kami</a>
-                </div>
-            </div>
-            <img src="images/icon.jpeg"
-                alt="Kolase foto bengkel Otoklix: tampak depan Otoklix Plus, teknisi, area servis, dan ruang tunggu pelanggan"
-                width="800" height="700"
-                class="mx-auto h-auto w-full max-w-xl">
-            </div>
-        </div>  
+                <img src="images/icon.jpeg"
+                    alt="Kolase foto bengkel Otoklix: tampak depan Otoklix Plus, teknisi, area servis, dan ruang tunggu pelanggan"
+                    width="800" height="700"
+                    class="mx-auto h-auto w-full max-w-xl">
+        </div>
     </section>
 
     <section id="layanan" aria-labelledby="judul-layanan" class="scroll-mt-20 bg-white px-4 py-14 md:px-10 lg:px-28">
@@ -92,7 +87,7 @@
             <button id="next" type="button" aria-label="Layanan berikutnya"
                 class="absolute right-2 top-44 z-10 hidden h-14 w-14 items-center justify-center rounded-full bg-white text-3xl font-bold text-slate-500 shadow-lg hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none md:flex">→</button>
 
-            <ul id="slider" role="region" aria-label="Daftar layanan servis" tabindex="0"
+            <ul id="slider" aria-label="Daftar layanan servis" tabindex="0"
                 class="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
                 <li class="shrink-0 basis-[80%] snap-start sm:basis-[calc((100%-0.75rem)/2)] lg:basis-[calc((100%-2.25rem)/4)]">
                     <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-slate-200 to-slate-400">
@@ -282,7 +277,7 @@
 <section id="testimoni" aria-labelledby="judul-testimoni" class="scroll-mt-20 px-4 py-14 md:px-10 lg:px-16">
     <h2 id="judul-testimoni" class="text-center text-3xl font-extrabold uppercase text-[#222] md:text-4xl">Kata mereka tentang Otoklix</h2>
 
-    <ul id="testi-slider" role="region" data-slider aria-label="Daftar testimoni pelanggan" tabindex="0"
+    <ul id="testi-slider" data-slider aria-label="Daftar testimoni pelanggan" tabindex="0"
         class="mt-10 flex snap-x snap-mandatory items-start gap-6 overflow-x-auto scroll-smooth [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
 
         <li class="w-[85%] shrink-0 snap-start rounded-2xl border border-slate-200 p-6 text-center sm:w-[60%] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
@@ -394,55 +389,42 @@
     <a href="https://otoklix.com/" class="inline-block rounded-md bg-[#0033B8] px-6 py-4 font-semibold tracking-wide text-white transition duration-300 hover:bg-[#002590] focus-visible:ring-2 focus-visible:ring-[#0033B8] focus-visible:ring-offset-2 focus-visible:outline-none md:px-9 md:py-5 md:text-xl">Dapatkan Penawaran Eksklusif Sekarang!</a>
 </section>
 
+</main>
+
 <footer id="tentang" class="scroll-mt-20 border-t border-[#ececf2] bg-white px-4 pt-12 md:px-10 lg:px-28">
     <div class="grid gap-10 lg:grid-cols-[3fr_2fr_3fr] lg:gap-x-24">
 
         <div>
-            <a href="#beranda" class="inline-block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
-                <img src="images/logo.svg" alt="Logo Otoklix, kembali ke atas halaman" width="170" height="48" class="h-12 w-auto">
+            <a href="index.html" class="inline-block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
+                <img src="images/logo.svg" alt="Logo Otoklix, ke halaman utama" width="170" height="48" class="h-12 w-auto">
             </a>
             <p class="mt-6 leading-8 tracking-wide text-[#6b6b8a] md:text-lg">Didirikan pada tahun 2019, Otoklix memiliki visi misi menjadi bengkel mobil kualitas bengkel resmi. Tersedia ganti oli, ban, tune up, servis AC, rem, aki, detailing, dan servis lainnya dengan jaminan garansi pengerjaan 14 hari.</p>
             <h2 class="mt-8 font-bold leading-8 tracking-wide text-[#6b6b8a] md:text-lg">Informasi Kontak Layanan Pengaduan Konsumen</h2>
             <p class="mt-4 leading-8 tracking-wide text-[#6b6b8a] md:text-lg">Direktorat Jenderal Perlindungan Konsumen dan Tertib Niaga<br>Kementerian Perdagangan Republik Indonesia<br>Whatsapp Ditjen PKTN: 0853-1111-1010</p>
             <ul class="mt-6 flex gap-14">
-                <li>
-                    <a href="#" target="_blank" rel="noopener noreferrer" class="block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none">
-                        <img src="images/facebook-light.svg" alt="Facebook Otoklix" width="24" height="24" class="h-6 w-6 transition hover:opacity-70">
-                    </a>
-                </li>
-                <li>
-                    <a href="#" target="_blank" rel="noopener noreferrer" class="block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none">
-                        <img src="images/linkedin.svg" alt="LinkedIn Otoklix" width="24" height="24" class="h-6 w-6 transition hover:opacity-70">
-                    </a>
-                </li>
-                <li>
-                    <a href="#" target="_blank" rel="noopener noreferrer" class="block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none">
-                        <img src="images/youtube.svg" alt="YouTube Otoklix" width="24" height="24" class="h-6 w-6 transition hover:opacity-70">
-                    </a>
-                </li>
-                <li>
-                    <a href="#" target="_blank" rel="noopener noreferrer" class="block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none">
-                        <img src="images/instagram.svg" alt="Instagram Otoklix" width="24" height="24" class="h-6 w-6 transition hover:opacity-70">
-                    </a>
-                </li>
+                <li><a href="https://www.facebook.com/otoklix" target="_blank" rel="noopener noreferrer" class="block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none"><img src="images/facebook-light.svg" alt="Facebook Otoklix" width="24" height="24" class="h-6 w-6 transition hover:opacity-70"></a></li>
+                <li><a href="https://www.linkedin.com/company/otoklix/" target="_blank" rel="noopener noreferrer" class="block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none"><img src="images/linkedin.svg" alt="LinkedIn Otoklix" width="24" height="24" class="h-6 w-6 transition hover:opacity-70"></a></li>
+                <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none"><img src="images/youtube.svg" alt="YouTube Otoklix" width="24" height="24" class="h-6 w-6 transition hover:opacity-70"></a></li>
+                <li><a href="https://www.instagram.com/otoklix/" target="_blank" rel="noopener noreferrer" class="block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none"><img src="images/instagram.svg" alt="Instagram Otoklix" width="24" height="24" class="h-6 w-6 transition hover:opacity-70"></a></li>
             </ul>
         </div>
 
         <nav aria-label="Navigasi footer" class="grid grid-cols-2 gap-6 lg:pt-2">
             <div>
-                <h2 class="text-lg font-bold tracking-wide text-[#222]">Produk</h2>
+                <h2 class="text-lg font-bold tracking-wide text-[#222]">Halaman</h2>
                 <ul class="mt-5 space-y-4 leading-8 tracking-wide text-[#6b6b8a] md:text-lg">
-                    <li><a href="#" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Flagship</a></li>
-                    <li><a href="#" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Otoklix for Business</a></li>
-                    <li><a href="#" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Otoklix Warranty</a></li>
+                    <li><a href="index.html" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Beranda</a></li>
+                    <li><a href="biodata.html" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Biodata</a></li>
+                    <li><a href="contact_us.html" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Contact Us</a></li>
+                    <li><a href="posts.html" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Posts</a></li>
+                    <li><a href="freepage.html" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Free Page</a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="text-lg font-bold tracking-wide text-[#222]">Perusahaan</h2>
+                <h2 class="text-lg font-bold tracking-wide text-[#222]">Kampus</h2>
                 <ul class="mt-5 space-y-4 leading-8 tracking-wide text-[#6b6b8a] md:text-lg">
-                    <li><a href="#" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Blog</a></li>
-                    <li><a href="#" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Karir</a></li>
-                    <li><a href="#" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Tentang</a></li>
+                    <li><a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">FTI UNAI<span class="sr-only"> (tab baru)</span></a></li>
+                    <li><a href="https://www.unai.edu/" target="_blank" rel="noopener noreferrer" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Website UNAI<span class="sr-only"> (tab baru)</span></a></li>
                 </ul>
             </div>
         </nav>
@@ -456,17 +438,15 @@
         </address>
     </div>
 
-    <div class="mt-10 flex flex-col items-center gap-3 border-t border-[#ececf2] pb-24 pt-6 lg:pb-6 text-center lg:grid lg:grid-cols-[3fr_2fr_3fr] lg:items-center lg:gap-x-24 lg:text-left">
+    <div class="mt-10 flex flex-col items-center gap-3 border-t border-[#ececf2] py-6 text-center lg:grid lg:grid-cols-[3fr_2fr_3fr] lg:items-center lg:gap-x-24 lg:text-left">
         <p class="order-2 font-bold tracking-wide text-[#222] lg:order-1"><span class="hidden lg:inline">Copyright </span>©Otoklix 2020 - 2026</p>
         <p class="order-1 tracking-wide text-[#6b6b8a] lg:order-2">
-            <a href="#" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Syarat &amp; Ketentuan</a>
+            <a href="https://otoklix.com/account/terms-conditions" target="_blank" rel="noopener noreferrer" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Syarat &amp; Ketentuan</a>
             <span aria-hidden="true" class="mx-2 font-bold text-[#222]">|</span>
-            <a href="#" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Kebijakan Privasi</a>
+            <a href="https://otoklix.com/account/privacy-policy" target="_blank" rel="noopener noreferrer" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Kebijakan Privasi</a>
         </p>
     </div>
 </footer>
-
-</main>
 
 <section id="chat-panel" role="dialog" aria-labelledby="chat-title"
     class="invisible fixed bottom-24 right-4 z-50 flex h-[28rem] max-h-[calc(100vh-8rem)] w-[calc(100vw-2rem)] max-w-sm translate-y-3 flex-col overflow-hidden rounded-3xl bg-white font-sans opacity-0 shadow-2xl transition-all duration-200 data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100 motion-reduce:transition-none sm:right-6">
@@ -511,18 +491,8 @@
     <span aria-hidden="true" class="absolute bottom-0.5 right-0.5 h-4 w-4 rounded-full border-2 border-white bg-green-500"></span>
 </button>
 
+    <script src="js/site.js"></script>
     <script>
-        const btn = document.getElementById('menu-btn');
-        const menu = document.getElementById('menu');
-        btn.addEventListener('click', () => {
-            const open = btn.getAttribute('aria-expanded') === 'true';
-            btn.setAttribute('aria-expanded', String(!open));
-            menu.classList.toggle('hidden');
-        });
-        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-            if (window.innerWidth < 768) { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }
-        }));
-
         const rotator = document.getElementById('rotator');
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const total = rotator.children.length;

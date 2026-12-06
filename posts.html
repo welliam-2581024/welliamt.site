@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>POST | Otoklix</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="overflow-x-clip bg-white font-['Poppins',sans-serif] text-slate-800 antialiased">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-[#002EB4]">Lewati ke konten utama</a>
+
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:py-4">
+        <a href="index.html" class="rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
+            <img src="images/logo.svg" alt="Logo Otoklix, ke halaman utama" width="140" height="36" class="h-9 w-auto">
+        </a>
+
+        <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"
+            class="rounded-md p-2 text-[#002EB4] hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none md:hidden">
+            <span class="sr-only">Buka menu navigasi</span>
+            <svg aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <nav id="menu" aria-label="Navigasi utama" class="hidden md:block">
+            <ul class="absolute left-0 right-0 top-full flex flex-col gap-1 border-b border-slate-200 bg-white px-4 py-3 md:static md:flex-row md:items-center md:gap-6 md:border-0 md:p-0 lg:gap-10">
+                <li><a href="index.html" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 underline-offset-8 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none aria-[current=page]:text-[#002EB4] aria-[current=page]:underline aria-[current=page]:decoration-2">Beranda</a></li>
+                <li><a href="biodata.html" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 underline-offset-8 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none aria-[current=page]:text-[#002EB4] aria-[current=page]:underline aria-[current=page]:decoration-2">Biodata</a></li>
+                <li><a href="contact_us.html" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 underline-offset-8 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none aria-[current=page]:text-[#002EB4] aria-[current=page]:underline aria-[current=page]:decoration-2">Contact Us</a></li>
+                <li><a href="posts.html" aria-current="page" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 underline-offset-8 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none aria-[current=page]:text-[#002EB4] aria-[current=page]:underline aria-[current=page]:decoration-2">Posts</a></li>
+                <li><a href="freepage.html" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 underline-offset-8 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none aria-[current=page]:text-[#002EB4] aria-[current=page]:underline aria-[current=page]:decoration-2">Free Page</a></li>
+                <li class="group relative">
+                    <button type="button" aria-haspopup="true"
+                        class="flex w-full items-center gap-2 rounded px-2 py-2 text-[15px] font-semibold text-slate-900 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
+                        Kampus
+                        <svg aria-hidden="true" class="h-4 w-4 text-[#002EB4] transition group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <ul class="pl-4 md:invisible md:absolute md:right-0 md:top-full md:min-w-52 md:rounded-lg md:border md:border-slate-200 md:bg-white md:p-2 md:opacity-0 md:shadow-lg md:transition md:group-hover:visible md:group-hover:opacity-100 md:group-focus-within:visible md:group-focus-within:opacity-100">
+                        <li><a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="block rounded px-3 py-2 text-sm font-medium text-slate-800 hover:bg-blue-50 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">FTI UNAI<span class="sr-only"> (tab baru)</span></a></li>
+                        <li><a href="https://www.unai.edu/" target="_blank" rel="noopener noreferrer" class="block rounded px-3 py-2 text-sm font-medium text-slate-800 hover:bg-blue-50 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Website UNAI<span class="sr-only"> (tab baru)</span></a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <section aria-labelledby="judul-halaman" class="px-4 py-14 md:px-10 lg:px-28">
+        <h1 id="judul-halaman" class="text-3xl font-extrabold text-[#222] md:text-5xl">JUDUL HALAMAN</h1>
+        
+    </section>
+</main>
+
+<footer id="tentang" class="scroll-mt-20 border-t border-[#ececf2] bg-white px-4 pt-12 md:px-10 lg:px-28">
+    <div class="grid gap-10 lg:grid-cols-[3fr_2fr_3fr] lg:gap-x-24">
+
+        <div>
+            <a href="index.html" class="inline-block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
+                <img src="images/logo.svg" alt="Logo Otoklix, ke halaman utama" width="170" height="48" class="h-12 w-auto">
+            </a>
+            <p class="mt-6 leading-8 tracking-wide text-[#6b6b8a] md:text-lg">Didirikan pada tahun 2019, Otoklix memiliki visi misi menjadi bengkel mobil kualitas bengkel resmi. Tersedia ganti oli, ban, tune up, servis AC, rem, aki, detailing, dan servis lainnya dengan jaminan garansi pengerjaan 14 hari.</p>
+            <h2 class="mt-8 font-bold leading-8 tracking-wide text-[#6b6b8a] md:text-lg">Informasi Kontak Layanan Pengaduan Konsumen</h2>
+            <p class="mt-4 leading-8 tracking-wide text-[#6b6b8a] md:text-lg">Direktorat Jenderal Perlindungan Konsumen dan Tertib Niaga<br>Kementerian Perdagangan Republik Indonesia<br>Whatsapp Ditjen PKTN: 0853-1111-1010</p>
+            <ul class="mt-6 flex gap-14">
+                <li><a href="https://www.facebook.com/otoklix" target="_blank" rel="noopener noreferrer" class="block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none"><img src="images/facebook-light.svg" alt="Facebook Otoklix" width="24" height="24" class="h-6 w-6 transition hover:opacity-70"></a></li>
+                <li><a href="https://www.linkedin.com/company/otoklix/" target="_blank" rel="noopener noreferrer" class="block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none"><img src="images/linkedin.svg" alt="LinkedIn Otoklix" width="24" height="24" class="h-6 w-6 transition hover:opacity-70"></a></li>
+                <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none"><img src="images/youtube.svg" alt="YouTube Otoklix" width="24" height="24" class="h-6 w-6 transition hover:opacity-70"></a></li>
+                <li><a href="https://www.instagram.com/otoklix/" target="_blank" rel="noopener noreferrer" class="block rounded focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none"><img src="images/instagram.svg" alt="Instagram Otoklix" width="24" height="24" class="h-6 w-6 transition hover:opacity-70"></a></li>
+            </ul>
+        </div>
+
+        <nav aria-label="Navigasi footer" class="grid grid-cols-2 gap-6 lg:pt-2">
+            <div>
+                <h2 class="text-lg font-bold tracking-wide text-[#222]">Halaman</h2>
+                <ul class="mt-5 space-y-4 leading-8 tracking-wide text-[#6b6b8a] md:text-lg">
+                    <li><a href="index.html" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Beranda</a></li>
+                    <li><a href="biodata.html" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Biodata</a></li>
+                    <li><a href="contact_us.html" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Contact Us</a></li>
+                    <li><a href="posts.html" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Posts</a></li>
+                    <li><a href="freepage.html" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Free Page</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="text-lg font-bold tracking-wide text-[#222]">Kampus</h2>
+                <ul class="mt-5 space-y-4 leading-8 tracking-wide text-[#6b6b8a] md:text-lg">
+                    <li><a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">FTI UNAI<span class="sr-only"> (tab baru)</span></a></li>
+                    <li><a href="https://www.unai.edu/" target="_blank" rel="noopener noreferrer" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Website UNAI<span class="sr-only"> (tab baru)</span></a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <address class="flex items-start gap-3 not-italic lg:pt-2">
+            <img src="images/pin-map-blue-xl.svg" alt="" width="24" height="24" class="mt-1 h-6 w-6 shrink-0">
+            <div>
+                <p class="text-lg font-bold tracking-wide text-[#222]">Otoklix - HQ</p>
+                <p class="mt-4 leading-8 tracking-wide text-[#222] md:text-lg">Jl. Terusan Sinabung No.1, Grogol Selatan, Kec. Kebayoran Lama, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12220</p>
+            </div>
+        </address>
+    </div>
+
+    <div class="mt-10 flex flex-col items-center gap-3 border-t border-[#ececf2] py-6 text-center lg:grid lg:grid-cols-[3fr_2fr_3fr] lg:items-center lg:gap-x-24 lg:text-left">
+        <p class="order-2 font-bold tracking-wide text-[#222] lg:order-1"><span class="hidden lg:inline">Copyright </span>©Otoklix 2020 - 2026</p>
+        <p class="order-1 tracking-wide text-[#6b6b8a] lg:order-2">
+            <a href="https://otoklix.com/account/terms-conditions" target="_blank" rel="noopener noreferrer" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Syarat &amp; Ketentuan</a>
+            <span aria-hidden="true" class="mx-2 font-bold text-[#222]">|</span>
+            <a href="https://otoklix.com/account/privacy-policy" target="_blank" rel="noopener noreferrer" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Kebijakan Privasi</a>
+        </p>
+    </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
