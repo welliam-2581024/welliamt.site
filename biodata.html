@@ -82,22 +82,46 @@
                     <dd class="text-slate-900">Computer Engineering</dd>
                 </div>
                 <div class="grid gap-2 px-5 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4 md:px-6">
-                    <dt class="font-semibold text-[#4b4b6b]">Hobby</dt>
-                    <dd>
-                        <ul class="flex flex-wrap gap-2">
-                            <li class="rounded-full bg-blue-50 px-4 py-1.5 text-sm font-medium text-[#0033B8]">Reading Book</li>
-                            <li class="rounded-full bg-blue-50 px-4 py-1.5 text-sm font-medium text-[#0033B8]">Gaming</li>
-                            <li class="rounded-full bg-blue-50 px-4 py-1.5 text-sm font-medium text-[#0033B8]">Watching Movies</li>
-                        </ul>
-                    </dd>
-                </div>
-                <div class="grid gap-2 px-5 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4 md:px-6">
                     <dt class="font-semibold text-[#4b4b6b]">Skills</dt>
                     <dd>
-                        <ul class="flex flex-wrap gap-2">
-                            <li class="rounded-full bg-orange-50 px-4 py-1.5 text-sm font-medium text-[#C24100]">HTML</li>
-                            <li class="rounded-full bg-orange-50 px-4 py-1.5 text-sm font-medium text-[#C24100]">CSS</li>
-                            <li class="rounded-full bg-orange-50 px-4 py-1.5 text-sm font-medium text-[#C24100]">JavaScript</li>
+                        <!-- Ubah angka persen di DUA tempat: teks persen dan style="width: ..%" -->
+                        <ul class="space-y-4">
+                            <li>
+                                <div class="flex items-center justify-between text-sm font-medium">
+                                    <span class="text-slate-900">HTML</span>
+                                    <span class="text-[#C24100]">90%</span>
+                                </div>
+                                <div aria-hidden="true" class="mt-2 h-2.5 overflow-hidden rounded-full bg-orange-100">
+                                    <div class="h-full rounded-full bg-[#EF5A00]" style="width: 90%"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="flex items-center justify-between text-sm font-medium">
+                                    <span class="text-slate-900">CSS</span>
+                                    <span class="text-[#C24100]">79%</span>
+                                </div>
+                                <div aria-hidden="true" class="mt-2 h-2.5 overflow-hidden rounded-full bg-orange-100">
+                                    <div class="h-full rounded-full bg-[#EF5A00]" style="width: 79%"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="flex items-center justify-between text-sm font-medium">
+                                    <span class="text-slate-900">JavaScript</span>
+                                    <span class="text-[#C24100]">65%</span>
+                                </div>
+                                <div aria-hidden="true" class="mt-2 h-2.5 overflow-hidden rounded-full bg-orange-100">
+                                    <div class="h-full rounded-full bg-[#EF5A00]" style="width: 65%"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="flex items-center justify-between text-sm font-medium">
+                                    <span class="text-slate-900">TailWind CSS</span>
+                                    <span class="text-[#C24100]">45%</span>
+                                </div>
+                                <div aria-hidden="true" class="mt-2 h-2.5 overflow-hidden rounded-full bg-orange-100">
+                                    <div class="h-full rounded-full bg-[#EF5A00]" style="width: 45%"></div>
+                                </div>
+                            </li>
                         </ul>
                     </dd>
                 </div>
@@ -105,24 +129,76 @@
         </div>
     </section>
 
+    <!-- ================= HOBBY ================= -->
+    <section id="hobby" aria-labelledby="judul-hobby" class="px-4 pb-14 md:px-10 lg:px-28">
+        <h2 id="judul-hobby" class="text-2xl font-extrabold uppercase text-[#222] md:text-4xl">Hobby</h2>
+
+        <ul id="hobby-slider" aria-label="Daftar hobi, geser untuk melihat lainnya" tabindex="0"
+            class="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0">
+            <li class="w-[85%] shrink-0 snap-start sm:w-[60%] md:w-auto">
+                <article class="flex h-full flex-col overflow-hidden rounded-2xl border border-[#ececf2] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-blue-100 to-blue-300">
+                        <img src="images/hobby_1.jpeg" alt="Reading Book" width="800" height="600" loading="lazy" class="h-full w-full object-cover">
+                    </div>
+                    <div class="flex-1 p-6">
+                        <h3 class="text-lg font-bold text-[#0033B8]">Reading Book</h3>
+                        <p class="mt-2 leading-7 tracking-wide text-[#4b4b6b]">I like reading books in my free time. It helps me relax, and I often pick up new ideas and new words along the way.</p>
+                    </div>
+                </article>
+            </li>
+            <li class="w-[85%] shrink-0 snap-start sm:w-[60%] md:w-auto">
+                <article class="flex h-full flex-col overflow-hidden rounded-2xl border border-[#ececf2] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-orange-100 to-orange-300">
+                        <img src="images/hobby_2.jpeg" alt="Play Game" width="800" height="600" loading="lazy" class="h-full w-full object-cover">
+                    </div>
+                    <div class="flex-1 p-6">
+                        <h3 class="text-lg font-bold text-[#0033B8]">Gaming</h3>
+                        <p class="mt-2 leading-7 tracking-wide text-[#4b4b6b]">Gaming is how I unwind after classes. I enjoy games that need strategy and teamwork, and sometimes I play together with my friends.</p>
+                    </div>
+                </article>
+            </li>
+            <li class="w-[85%] shrink-0 snap-start sm:w-[60%] md:w-auto">
+                <article class="flex h-full flex-col overflow-hidden rounded-2xl border border-[#ececf2] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-slate-200 to-slate-400">
+                        <img src="images/hobby_3.jpeg" alt="Watching New Movies" width="800" height="600" loading="lazy" class="h-full w-full object-cover">
+                    </div>
+                    <div class="flex-1 p-6">
+                        <h3 class="text-lg font-bold text-[#0033B8]">Watching Movies</h3>
+                        <p class="mt-2 leading-7 tracking-wide text-[#4b4b6b]">I enjoy watching movies, especially new releases. A good story is a nice break from coding, and sometimes it even gives me ideas for my own projects.</p>
+                    </div>
+                </article>
+            </li>
+        </ul>
+        <div id="hobby-dots" class="mt-5 flex justify-center gap-2 md:hidden"></div>
+    </section>
+
     <section id="testimoni" aria-labelledby="judul-testimoni" class="bg-[#F3F5FB] px-4 py-12 md:px-10 lg:px-28 lg:py-16">
         <h2 id="judul-testimoni" class="text-2xl font-extrabold uppercase text-[#222] md:text-4xl">Testimonials about this course</h2>
         <p class="mt-3 max-w-2xl tracking-wide text-[#6b6b8a] md:text-lg">My honest reflection on learning web development in this course.</p>
 
-        <div class="mt-8 grid gap-6 md:grid-cols-3">
-            <article class="rounded-2xl bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+        <!-- HP: bisa digeser (slide). Tablet & desktop: 3 kartu sekaligus -->
+        <ul id="testi-slider" aria-label="Testimoni, geser untuk melihat lainnya" tabindex="0"
+            class="mt-8 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0">
+            <li class="w-[85%] shrink-0 snap-start sm:w-[60%] md:w-auto">
+            <article class="h-full rounded-2xl bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                 <h3 class="text-lg font-bold text-[#0033B8]">What I Enjoyed</h3>
                 <p class="mt-3 leading-8 tracking-wide text-[#4b4b6b]">What I enjoyed most about taking this course is that I gained a better understanding of how web development progresses, and I also learned a great many things to build websites.</p>
             </article>
-            <article class="rounded-2xl bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+            </li>
+            <li class="w-[85%] shrink-0 snap-start sm:w-[60%] md:w-auto">
+            <article class="h-full rounded-2xl bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                 <h3 class="text-lg font-bold text-[#0033B8]">What Was Challenging</h3>
                 <p class="mt-3 leading-8 tracking-wide text-[#4b4b6b]">For me, the most challenging aspect of this course is learning HTML, CSS, and JavaScript, and then synchronizing all three; it’s not just about learning them, but truly understanding them so that I know what I am building and why I am building it.</p>
             </article>
-            <article class="rounded-2xl bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+            </li>
+            <li class="w-[85%] shrink-0 snap-start sm:w-[60%] md:w-auto">
+            <article class="h-full rounded-2xl bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                 <h3 class="text-lg font-bold text-[#0033B8]">What Has Changed</h3>
                 <p class="mt-3 leading-8 tracking-wide text-[#4b4b6b]">What has changed in my perspective on web development after taking this course is that I now have a more comprehensive understanding of the entire development process and feel more confident in building responsive and interactive websites.</p>
             </article>
-        </div>
+            </li>
+        </ul>
+        <div id="testi-dots" class="mt-5 flex justify-center gap-2 md:hidden"></div>
     </section>
 </main>
 
@@ -184,5 +260,48 @@
 </footer>
 
 <script src="js/site.js"></script>
+<script>
+    // Slider di HP (Hobby & Testimonials): titik indikator mengikuti kartu yang sedang terlihat
+    function setupSlider(listId, dotsId, label) {
+        const list = document.getElementById(listId);
+        const dots = document.getElementById(dotsId);
+
+        function build() {
+            const items = [...list.children];
+            const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+            const stepW = items[0].offsetWidth + gap;
+            const visible = Math.max(1, Math.floor((list.clientWidth + gap) / stepW + 0.01));
+            const pages = Math.max(1, items.length - visible + 1);
+
+            dots.innerHTML = '';
+            for (let i = 0; i < pages; i++) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', `Tampilkan ${label} ${i + 1}`);
+                b.className = 'h-2.5 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none';
+                b.onclick = () => list.scrollTo({ left: i * stepW, behavior: 'smooth' });
+                dots.appendChild(b);
+            }
+
+            const update = () => {
+                const cur = Math.min(pages - 1, Math.round(list.scrollLeft / stepW));
+                [...dots.children].forEach((b, n) => {
+                    b.classList.toggle('w-8', n === cur);
+                    b.classList.toggle('bg-[#0033B8]', n === cur);
+                    b.classList.toggle('w-2.5', n !== cur);
+                    b.classList.toggle('bg-slate-300', n !== cur);
+                });
+            };
+            list.onscroll = update;
+            update();
+        }
+
+        build();
+        window.addEventListener('resize', build);
+    }
+
+    setupSlider('hobby-slider', 'hobby-dots', 'hobi');
+    setupSlider('testi-slider', 'testi-dots', 'testimoni');
+</script>
 </body>
 </html>
