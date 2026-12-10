@@ -5,27 +5,27 @@ const status = document.getElementById('form-status');
 const val = id => document.getElementById(id).value.trim();
 
 const rules = {
-    nama: () => val('nama') ? '' : 'Nama lengkap wajib diisi.',
-    nim: () => val('nim') ? '' : 'NIM wajib diisi.',
+    nama: () => val('nama') ? '' : 'Full name is required.',
+    nim: () => val('nim') ? '' : 'Student ID (NIM) is required.',
     email: () => {
         const v = val('email');
-        if (!v) return 'Alamat email wajib diisi.';
-        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Format email tidak valid. Contoh: nama@email.com';
+        if (!v) return 'Email address is required.';
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Invalid email format. Example: name@email.com';
     },
-    fakultas: () => val('fakultas') ? '' : 'Pilih fakultas/jurusan.',
+    fakultas: () => val('fakultas') ? '' : 'Please select a major.',
     lahir: () => {
         const v = val('lahir');
-        if (!v) return 'Tanggal lahir wajib diisi.';
-        return new Date(v) > new Date() ? 'Tanggal lahir tidak boleh di masa depan.' : '';
+        if (!v) return 'Date of birth is required.';
+        return new Date(v) > new Date() ? 'Date of birth cannot be in the future.' : '';
     },
-    gender: () => form.querySelector('input[name="gender"]:checked') ? '' : 'Pilih jenis kelamin.',
-    alamat: () => val('alamat') ? '' : 'Alamat wajib diisi.',
+    gender: () => form.querySelector('input[name="gender"]:checked') ? '' : 'Please select a gender.',
+    alamat: () => val('alamat') ? '' : 'Address is required.',
     telepon: () => {
         const v = val('telepon');
-        if (!v) return 'Nomor telepon wajib diisi.';
-        if (!/^\d+$/.test(v)) return 'Nomor telepon hanya boleh berisi angka (tanpa spasi, tanda + atau -).';
-        if (v.length < 10) return 'Nomor telepon minimal 10 digit.';
-        if (v.length > 15) return 'Nomor telepon maksimal 15 digit.';
+        if (!v) return 'Phone number is required.';
+        if (!/^\d+$/.test(v)) return 'Phone number may only contain digits (no spaces, + or -).';
+        if (v.length < 10) return 'Phone number must be at least 10 digits.';
+        if (v.length > 15) return 'Phone number must be at most 15 digits.';
         return '';
     }
 };
@@ -54,7 +54,7 @@ form.addEventListener('submit', e => {
     });
 
     if (problems.length) {
-        summary.textContent = `Formulir belum bisa dikirim: ada ${problems.length} kolom yang perlu diperbaiki. Lihat pesan merah di bawah tiap kolom.`;
+        summary.textContent = `The form cannot be submitted yet: ${problems.length} field${problems.length > 1 ? 's need' : ' needs'} fixing. See the red message below each field.`;
         summary.classList.remove('hidden');
         const first = problems[0];
         (first === 'gender' ? form.querySelector('input[name="gender"]') : document.getElementById(first)).focus();
@@ -62,7 +62,7 @@ form.addEventListener('submit', e => {
     }
 
     summary.classList.add('hidden');
-    status.textContent = 'Validasi berhasil. Ini adalah formulir demonstrasi, jadi tidak ada data yang dikirim atau disimpan.';
+    status.textContent = 'Validation successful. This is a demo form, so no data was sent or stored.';
     status.classList.remove('hidden');
     form.reset();
     status.focus();
