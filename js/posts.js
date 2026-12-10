@@ -11,7 +11,7 @@ function showLoading() {
     stateBox.innerHTML = `
         <div class="flex items-center gap-3 rounded-xl bg-blue-50 px-5 py-4 text-[#0033B8]">
             <span aria-hidden="true" class="h-5 w-5 animate-spin rounded-full border-2 border-[#0033B8] border-t-transparent motion-reduce:animate-none"></span>
-            <span>Memuat data post nomor ${postId}...</span>
+            <span>Loading post number ${postId}...</span>
         </div>`;
 }
 
@@ -19,9 +19,9 @@ function showError(message) {
     card.classList.add('hidden');
     stateBox.innerHTML = `
         <div role="alert" class="rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-red-700">
-            <p class="font-semibold">Data tidak dapat ditampilkan.</p>
+            <p class="font-semibold">Unable to display the data.</p>
             <p class="mt-1 text-sm"></p>
-            <button type="button" id="retry" class="mt-4 rounded-md bg-[#0033B8] px-4 py-2 text-sm font-semibold text-white transition duration-300 hover:bg-[#002590] focus-visible:ring-2 focus-visible:ring-[#0033B8] focus-visible:ring-offset-2 focus-visible:outline-none">Coba lagi</button>
+            <button type="button" id="retry" class="mt-4 rounded-md bg-[#0033B8] px-4 py-2 text-sm font-semibold text-white transition duration-300 hover:bg-[#002590] focus-visible:ring-2 focus-visible:ring-[#0033B8] focus-visible:ring-offset-2 focus-visible:outline-none">Try again</button>
         </div>`;
     stateBox.querySelector('p.text-sm').textContent = message;
     document.getElementById('retry').addEventListener('click', loadPost);
@@ -43,13 +43,13 @@ async function loadPost() {
     showLoading();
     try {
         const res = await fetch(url);
-        if (!res.ok) throw new Error(`Server membalas dengan status ${res.status}.`);
+        if (!res.ok) throw new Error(`The server responded with status ${res.status}.`);
         const post = await res.json();
-        if (!post || !post.id) throw new Error('Tidak ada post yang dikembalikan untuk nomor ini.');
+        if (!post || !post.id) throw new Error('No post was returned for this number.');
         showPost(post);
     } catch (err) {
         showError(err instanceof TypeError
-            ? 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.'
+            ? 'Unable to connect to the server. Please check your internet connection.'
             : err.message);
     }
 }

@@ -52,8 +52,8 @@
 
 <main id="main">
     <section aria-labelledby="judul-posts" class="px-4 py-12 md:px-10 lg:px-28 lg:py-16">
-        <h1 id="judul-posts" class="text-3xl font-extrabold text-[#222] md:text-5xl">Posts</h1>
-        <p class="mt-3 max-w-2xl tracking-wide text-[#6b6b8a] md:text-lg">Data di halaman ini diambil langsung dari JSONPlaceholder memakai Fetch API. Nomor post ditentukan dari dua digit terakhir NIM saya.</p>
+        <h1 id="judul-posts" class="inline-block rounded-xl bg-[#0033B8] px-5 py-2 text-3xl font-extrabold text-white md:px-6 md:text-5xl">Posts</h1>
+        <p class="mt-4 max-w-2xl tracking-wide text-[#6b6b8a] md:text-lg">The data on this page is fetched directly from JSONPlaceholder using the Fetch API. The post number is taken from the last two digits of my NIM.</p>
 
         <div id="post-state" role="status" aria-live="polite" class="mt-10 max-w-3xl"></div>
 
@@ -63,7 +63,7 @@
             <p id="post-body" class="mt-4 whitespace-pre-line leading-8 tracking-wide text-[#4b4b6b] md:text-lg"></p>
             <dl class="mt-6 grid gap-2 border-t border-[#ececf2] pt-5 text-sm text-[#6b6b8a] sm:grid-cols-2">
                 <div><dt class="font-semibold text-[#4b4b6b]">User ID</dt><dd id="post-user"></dd></div>
-                <div><dt class="font-semibold text-[#4b4b6b]">Sumber data</dt><dd class="break-all"><a id="post-url" href="#" target="_blank" rel="noopener noreferrer" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none"></a></dd></div>
+                <div><dt class="font-semibold text-[#4b4b6b]">Data source</dt><dd class="break-all"><a id="post-url" href="#" target="_blank" rel="noopener noreferrer" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none"></a></dd></div>
             </dl>
         </article>
     </section>
