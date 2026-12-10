@@ -51,11 +51,13 @@
 </header>
 
 <main id="main">
+    <!-- ================= PROJECT (kiri: gambar, kanan: penjelasan) ================= -->
     <section id="project" aria-labelledby="judul-project" class="bg-[#F3F5FB] px-4 py-12 md:px-10 lg:px-28 lg:py-16">
         <h1 id="judul-project" class="inline-block rounded-xl bg-[#0033B8] px-5 py-2 text-2xl font-extrabold uppercase text-white md:px-6 md:text-4xl">My Project</h1>
 
         <div class="mt-8 grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-14">
 
+            <!-- Kiri: perbandingan website asli (atas) dan hasil buatan saya (bawah) -->
             <div class="min-w-0 space-y-5">
                 <figure>
                     <div class="aspect-video overflow-hidden rounded-2xl border border-[#ececf2] bg-gradient-to-br from-slate-200 to-slate-300 shadow-md">
@@ -77,6 +79,7 @@
                 </figure>
             </div>
 
+            <!-- Kanan: penjelasan proyek -->
             <article class="rounded-2xl border border-[#ececf2] bg-white p-6 shadow-sm md:p-8">
                 <h3 class="text-xl font-bold text-[#C24100]">Otoklix Website Recreation</h3>
                 <p class="mt-4 leading-8 tracking-wide text-[#4b4b6b] md:text-lg">For my Web Programming 1 final project, I recreated the Otoklix website from scratch. I used HTML and Tailwind CSS for the layout, and JavaScript to make it interactive. The whole site is responsive, so it works on both desktop and mobile.</p>
@@ -103,6 +106,7 @@
         </div>
     </section>
 
+    <!-- ================= GALERI (kiri) + KETERANGAN (kanan) ================= -->
     <section id="galeri" aria-labelledby="judul-galeri" class="px-4 py-12 md:px-10 lg:px-28 lg:py-16">
         <h2 id="judul-galeri" class="inline-block rounded-xl bg-[#0033B8] px-5 py-2 text-2xl font-extrabold uppercase text-white md:px-6 md:text-4xl">Gallery</h2>
 
@@ -149,6 +153,7 @@
                 </div>
             </div>
 
+            <!-- Kanan: satu keterangan untuk seluruh galeri -->
             <article class="rounded-2xl border border-[#ececf2] p-6 shadow-sm md:p-8">
                 <h3 class="text-xl font-bold text-[#0033B8]">Description</h3>
                 <p class="mt-4 leading-8 tracking-wide text-[#4b4b6b] md:text-lg">These are some moments with the people who make my college life more fun. Some of them are my IT friends, the classmates I study, code, and work on projects with. The others are my circle friends, the ones I hang out with outside of class. I picked these photos because they remind me that learning feels a lot easier when you have good people around you.</p>
@@ -156,37 +161,54 @@
         </div>
     </section>
 
-    <!-- ================= VIDEO (kiri) + KETERANGAN (kanan) ================= -->
+    <!-- ================= VIDEO (kiri: slider 2 video) + KETERANGAN (kanan) ================= -->
     <section id="video" aria-labelledby="judul-video" class="bg-[#F3F5FB] px-4 py-12 md:px-10 lg:px-28 lg:py-16">
         <h2 id="judul-video" class="inline-block rounded-xl bg-[#0033B8] px-5 py-2 text-2xl font-extrabold uppercase text-white md:px-6 md:text-4xl">Video</h2>
 
         <div class="mt-8 grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-14">
 
-            <!-- Kiri: video -->
-            <div class="aspect-video min-w-0 overflow-hidden rounded-2xl bg-slate-900 shadow-md">
+            <!-- Kiri: slider video (geser, atau pakai tombol panah / titik di bawahnya) -->
+            <div role="group" aria-roledescription="carousel" aria-label="Video" class="min-w-0">
+                <ul id="video-track" tabindex="0" aria-label="Video, geser untuk melihat video lainnya"
+                    class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-2xl shadow-md [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none">
+                    <li class="w-full shrink-0 snap-center" aria-label="Video 1 dari 2">
+                        <div class="aspect-video overflow-hidden rounded-2xl bg-slate-900">
 
-                <!-- OPSI A, video YouTube: hapus kotak "tempat video" di bawah, lalu aktifkan baris ini
-                <iframe src="#youtubeembed/ID_VIDEO" title="[ISI: judul video]" loading="lazy" allowfullscreen class="h-full w-full"></iframe>
-                -->
+                            <iframe src="https://www.youtube.com/embed/G1vL4Pos8cY?enablejsapi=1" title="Project Manajemen dan Technopreneurship – Kelompok 8 – Pembangunan Smart Classroom" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="h-full w-full"></iframe>
+                        </div>
+                    </li>
+                    <li class="w-full shrink-0 snap-center" aria-label="Video 2 dari 2">
+                        <div class="aspect-video overflow-hidden rounded-2xl bg-slate-900">
 
-                <!-- OPSI B, file video sendiri (simpan di folder videos/): hapus kotak "tempat video", lalu aktifkan baris ini
-                <video controls preload="metadata" class="h-full w-full">
-                    <source src="videos/video-saya.mp4" type="video/mp4">
-                    Peramban Anda tidak mendukung pemutar video.
-                </video>
-                -->
+                            <iframe src="https://www.youtube.com/embed/NdvqHc56lE0?enablejsapi=1" title="Dune: Part Three | Official Trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="h-full w-full"></iframe>
+                        </div>
+                    </li>
+                </ul>
 
-                <!-- Tempat video (hapus kotak ini setelah video dipasang) -->
-                <div class="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-white">
-                    <svg aria-hidden="true" class="h-14 w-14 opacity-80" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                    <p class="max-w-md tracking-wide">[ISI: pasang video di sini. Lihat petunjuk OPSI A atau OPSI B pada komentar di atas.]</p>
+                <!-- Tombol & titik ada di bawah video supaya tidak menutupi tombol play -->
+                <div class="mt-4 flex items-center justify-center gap-4">
+                    <button id="video-prev" type="button" aria-label="Video sebelumnya" class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-700 shadow-md transition duration-300 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
+                        <svg aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <div id="video-dots" class="flex gap-2"></div>
+                    <button id="video-next" type="button" aria-label="Video berikutnya" class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-700 shadow-md transition duration-300 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
+                        <svg aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
                 </div>
             </div>
 
-            <!-- Kanan: keterangan video -->
-            <article class="rounded-2xl border border-[#ececf2] bg-white p-6 shadow-sm md:p-8">
-                <h3 class="text-xl font-bold text-[#0033B8]">Video Description</h3>
-                <p class="mt-4 leading-8 tracking-wide text-[#4b4b6b] md:text-lg">[ISI: penjelasan singkat tentang video ini, misalnya isi videonya, kapan dibuat, atau mengapa Anda memilihnya.]</p>
+            <!-- Kanan: keterangan, berganti otomatis sesuai video yang sedang tampil -->
+            <article aria-live="polite" class="rounded-2xl border border-[#ececf2] bg-white p-6 shadow-sm md:p-8">
+                <div data-video-desc>
+                    <h3 class="text-xl font-bold text-[#C24100]">Group 8: Smart Classroom Development</h3>
+                    <p class="mt-1 text-sm font-semibold tracking-wide text-[#6b6b8a]">Project Management and Technopreneurship</p>
+                    <p class="mt-4 leading-8 tracking-wide text-[#4b4b6b] md:text-lg">This is our group presentation for the Project Management and Technopreneurship course. As Group 8, we presented our plan for building a smart classroom. I made this video myself, and it's uploaded on my groupmate's YouTube channel.</p>
+                </div>
+                <div data-video-desc hidden>
+                    <h3 class="text-xl font-bold text-[#C24100]">Dune: Part Three</h3>
+                    <p class="mt-1 text-sm font-semibold tracking-wide text-[#6b6b8a]">Official Trailer by Warner Bros.</p>
+                    <p class="mt-4 leading-8 tracking-wide text-[#4b4b6b] md:text-lg">Watching movies is one of my hobbies, and Dune: Part Three is the one I've been waiting for the most. I've been looking forward to it for about two years, because the story feels so epic and the visuals are a real treat for the eyes. This is the official trailer, and the film is coming to theaters this December. I can't wait to see how the story ends on the big screen.</p>
+                </div>
             </article>
         </div>
     </section>
@@ -251,5 +273,6 @@
 
 <script src="js/site.js"></script>
 <script src="js/gallery.js"></script>
+<script src="js/video.js"></script>
 </body>
 </html>
