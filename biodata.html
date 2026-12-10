@@ -174,7 +174,6 @@
         <h2 id="judul-testimoni" class="inline-block rounded-xl bg-[#0033B8] px-5 py-2 text-2xl font-extrabold uppercase text-white md:px-6 md:text-4xl">Testimonials about this course</h2>
         <p class="mt-4 max-w-2xl tracking-wide text-[#6b6b8a] md:text-lg">My honest reflection on learning web development in this course.</p>
 
-        <!-- HP: bisa digeser (slide). Tablet & desktop: 3 kartu sekaligus -->
         <ul id="testi-slider" aria-label="Testimoni, geser untuk melihat lainnya" tabindex="0"
             class="mt-8 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0">
             <li class="w-[85%] shrink-0 snap-start sm:w-[60%] md:w-auto">
@@ -259,7 +258,6 @@
 
 <script src="js/site.js"></script>
 <script>
-    // Slider di HP (Hobby & Testimonials): titik indikator mengikuti kartu yang sedang terlihat
     function setupSlider(listId, dotsId, label) {
         const list = document.getElementById(listId);
         const dots = document.getElementById(dotsId);
