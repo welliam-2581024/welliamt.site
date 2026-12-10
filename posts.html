@@ -35,12 +35,12 @@
                 <li><a href="posts.html" aria-current="page" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 underline-offset-8 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none aria-[current=page]:text-[#002EB4] aria-[current=page]:underline aria-[current=page]:decoration-2">Posts</a></li>
                 <li><a href="freepage.html" class="block rounded px-2 py-2 text-[15px] font-semibold text-slate-900 underline-offset-8 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none aria-[current=page]:text-[#002EB4] aria-[current=page]:underline aria-[current=page]:decoration-2">Free Page</a></li>
                 <li class="group relative">
-                    <button type="button" aria-haspopup="true"
+                    <button id="kampus-btn" type="button" aria-expanded="false" aria-controls="kampus-menu"
                         class="flex w-full items-center gap-2 rounded px-2 py-2 text-[15px] font-semibold text-slate-900 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
                         Kampus
-                        <svg aria-hidden="true" class="h-4 w-4 text-[#002EB4] transition group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                        <svg aria-hidden="true" class="h-4 w-4 text-[#002EB4] transition group-data-[open=true]:rotate-180 md:group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
                     </button>
-                    <ul class="pl-4 md:invisible md:absolute md:right-0 md:top-full md:min-w-52 md:rounded-lg md:border md:border-slate-200 md:bg-white md:p-2 md:opacity-0 md:shadow-lg md:transition md:group-hover:visible md:group-hover:opacity-100 md:group-focus-within:visible md:group-focus-within:opacity-100">
+                    <ul id="kampus-menu" class="hidden pl-4 group-data-[open=true]:block md:absolute md:right-0 md:top-full md:min-w-52 md:rounded-lg md:border md:border-slate-200 md:bg-white md:p-2 md:shadow-lg md:group-hover:block">
                         <li><a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="block rounded px-3 py-2 text-sm font-medium text-slate-800 hover:bg-blue-50 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">FTI UNAI<span class="sr-only"> (tab baru)</span></a></li>
                         <li><a href="https://www.unai.edu/" target="_blank" rel="noopener noreferrer" class="block rounded px-3 py-2 text-sm font-medium text-slate-800 hover:bg-blue-50 hover:text-[#002EB4] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Website UNAI<span class="sr-only"> (tab baru)</span></a></li>
                     </ul>
