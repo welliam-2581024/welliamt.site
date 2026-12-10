@@ -51,9 +51,144 @@
 </header>
 
 <main id="main">
-    <section aria-labelledby="judul-halaman" class="px-4 py-14 md:px-10 lg:px-28">
-        <h1 id="judul-halaman" class="text-3xl font-extrabold text-[#222] md:text-5xl">JUDUL HALAMAN</h1>
-        
+
+    <!-- ================= PEMBUKA ================= -->
+    <section aria-labelledby="judul-free" class="px-4 py-12 md:px-10 lg:px-28 lg:py-16">
+        <h1 id="judul-free" class="text-3xl font-extrabold text-[#222] md:text-5xl">Mini Portofolio</h1>
+        <p class="mt-3 max-w-2xl tracking-wide text-[#6b6b8a] md:text-lg">[ISI: satu atau dua kalimat tentang proyek dan kegiatan yang pernah Anda buat selama kuliah.]</p>
+    </section>
+
+    <!-- ================= PROYEK ================= -->
+    <section id="proyek" aria-labelledby="judul-proyek" class="bg-[#F3F5FB] px-4 py-12 md:px-10 lg:px-28 lg:py-16">
+        <h2 id="judul-proyek" class="text-2xl font-extrabold uppercase text-[#222] md:text-4xl">Proyek Saya</h2>
+
+        <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+            <li>
+                <article class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div aria-hidden="true" class="flex aspect-video items-center justify-center bg-gradient-to-br from-blue-200 to-blue-400 text-4xl font-bold text-white">1</div>
+                    <div class="flex flex-1 flex-col p-6">
+                        <h3 class="text-lg font-bold text-[#0033B8]">Rekreasi Website Otoklix</h3>
+                        <p class="mt-2 flex-1 leading-7 tracking-wide text-[#4b4b6b]">Halaman utama Otoklix yang dibuat ulang secara responsif memakai HTML dan Tailwind CSS.</p>
+                        <ul class="mt-4 flex flex-wrap gap-2">
+                            <li class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-[#0033B8]">HTML</li>
+                            <li class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-[#0033B8]">Tailwind CSS</li>
+                            <li class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-[#0033B8]">JavaScript</li>
+                        </ul>
+                        <a href="index.html" class="mt-5 inline-block self-start rounded-md bg-[#EF5A00] px-4 py-2 text-sm font-bold text-white transition duration-300 hover:bg-[#C24100] focus-visible:ring-2 focus-visible:ring-[#C24100] focus-visible:ring-offset-2 focus-visible:outline-none">Lihat Proyek<span class="sr-only"> Rekreasi Website Otoklix</span></a>
+                    </div>
+                </article>
+            </li>
+
+            <li>
+                <article class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div aria-hidden="true" class="flex aspect-video items-center justify-center bg-gradient-to-br from-orange-200 to-orange-400 text-4xl font-bold text-white">2</div>
+                    <div class="flex flex-1 flex-col p-6">
+                        <h3 class="text-lg font-bold text-[#0033B8]">[ISI JUDUL PROYEK 2]</h3>
+                        <p class="mt-2 flex-1 leading-7 tracking-wide text-[#4b4b6b]">[ISI: penjelasan singkat proyek ini.]</p>
+                        <ul class="mt-4 flex flex-wrap gap-2">
+                            <li class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-[#0033B8]">[TEKNOLOGI]</li>
+                        </ul>
+                    </div>
+                </article>
+            </li>
+
+            <li>
+                <article class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div aria-hidden="true" class="flex aspect-video items-center justify-center bg-gradient-to-br from-slate-300 to-slate-500 text-4xl font-bold text-white">3</div>
+                    <div class="flex flex-1 flex-col p-6">
+                        <h3 class="text-lg font-bold text-[#0033B8]">[ISI JUDUL PROYEK 3]</h3>
+                        <p class="mt-2 flex-1 leading-7 tracking-wide text-[#4b4b6b]">[ISI: penjelasan singkat proyek ini.]</p>
+                        <ul class="mt-4 flex flex-wrap gap-2">
+                            <li class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-[#0033B8]">[TEKNOLOGI]</li>
+                        </ul>
+                    </div>
+                </article>
+            </li>
+        </ul>
+    </section>
+
+    <!-- ================= GALERI (kiri) + KETERANGAN (kanan) ================= -->
+    <section id="galeri" aria-labelledby="judul-galeri" class="px-4 py-12 md:px-10 lg:px-28 lg:py-16">
+        <h2 id="judul-galeri" class="text-2xl font-extrabold uppercase text-[#222] md:text-4xl">Galeri</h2>
+
+        <!-- PERBAIKAN 1: grid-cols-1 -->
+        <div class="mt-8 grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-14">
+
+            <!-- PERBAIKAN 2: min-w-0 pada pembungkus slider -->
+            <div role="group" aria-roledescription="carousel" aria-label="Galeri foto" class="min-w-0">
+                <div class="relative">
+                    <ul id="gallery-track" tabindex="0" aria-label="Foto galeri, geser untuk melihat foto lainnya"
+                        class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-2xl [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none">
+                        <li class="w-full shrink-0 snap-center" aria-label="Foto 1 dari 4">
+                            <figure class="bg-gradient-to-br from-slate-200 to-slate-400">
+                                <img src="images/bombardino.jpeg" alt="[ISI: deskripsi foto 1]" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover">
+                            </figure>
+                        </li>
+                        <li class="w-full shrink-0 snap-center" aria-label="Foto 2 dari 4">
+                            <figure class="bg-gradient-to-br from-slate-200 to-slate-400">
+                                <img src="images/chimpanzini.jpeg" alt="[ISI: deskripsi foto 2]" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover">
+                            </figure>
+                        </li>
+                        <li class="w-full shrink-0 snap-center" aria-label="Foto 3 dari 4">
+                            <figure class="bg-gradient-to-br from-slate-200 to-slate-400">
+                                <img src="images/tralalero.png" alt="[ISI: deskripsi foto 3]" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover">
+                            </figure>
+                        </li>
+                        <li class="w-full shrink-0 snap-center" aria-label="Foto 4 dari 4">
+                            <figure class="bg-gradient-to-br from-slate-200 to-slate-400">
+                                <img src="images/Ban.jpeg" alt="[ISI: deskripsi foto 4]" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover">
+                            </figure>
+                        </li>
+                    </ul>
+
+                    <button id="gallery-prev" type="button" aria-label="Foto sebelumnya"
+                        class="absolute left-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-lg transition duration-300 hover:bg-white focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
+                        <svg aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <button id="gallery-next" type="button" aria-label="Foto berikutnya"
+                        class="absolute right-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-lg transition duration-300 hover:bg-white focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
+                        <svg aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                </div>
+
+                <div class="mt-4 flex items-center justify-center gap-4">
+                    <div id="gallery-dots" class="flex gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Kanan: satu keterangan untuk seluruh galeri -->
+            <article class="rounded-2xl border border-[#ececf2] p-6 shadow-sm md:p-8">
+                <h3 class="text-xl font-bold text-[#0033B8]">Keterangan Galeri</h3>
+                <p class="mt-4 leading-8 tracking-wide text-[#4b4b6b] md:text-lg">[ISI: satu penjelasan tentang galeri ini secara keseluruhan, misalnya tentang apa foto-foto ini, kapan dan di mana diambil, atau mengapa Anda memilihnya.]</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ================= VIDEO ================= -->
+    <section id="video" aria-labelledby="judul-video" class="bg-[#F3F5FB] px-4 py-12 md:px-10 lg:px-28 lg:py-16">
+        <h2 id="judul-video" class="text-2xl font-extrabold uppercase text-[#222] md:text-4xl">Video</h2>
+        <p class="mt-3 max-w-2xl tracking-wide text-[#6b6b8a] md:text-lg">[ISI: penjelasan singkat tentang video di bawah ini.]</p>
+
+        <div class="mt-8 aspect-video max-w-4xl overflow-hidden rounded-2xl bg-slate-900 shadow-md">
+
+            <!-- OPSI A, video YouTube: hapus kotak "tempat video" di bawah, lalu aktifkan baris ini
+            <iframe src="https://www.youtube.com/embed/ID_VIDEO" title="[ISI: judul video]" loading="lazy" allowfullscreen class="h-full w-full"></iframe>
+            -->
+
+            <!-- OPSI B, file video sendiri (simpan di folder videos/): hapus kotak "tempat video", lalu aktifkan baris ini
+            <video controls preload="metadata" class="h-full w-full">
+                <source src="videos/video-saya.mp4" type="video/mp4">
+                Peramban Anda tidak mendukung pemutar video.
+            </video>
+            -->
+
+            <!-- Tempat video (hapus kotak ini setelah video dipasang) -->
+            <div class="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-white">
+                <svg aria-hidden="true" class="h-14 w-14 opacity-80" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <p class="max-w-md tracking-wide">[ISI: pasang video di sini. Lihat petunjuk OPSI A atau OPSI B pada komentar di atas.]</p>
+            </div>
+        </div>
     </section>
 </main>
 
@@ -111,9 +246,10 @@
             <span aria-hidden="true" class="mx-2 font-bold text-[#222]">|</span>
             <a href="https://otoklix.com/account/privacy-policy" target="_blank" rel="noopener noreferrer" class="rounded underline underline-offset-2 hover:text-[#0033B8] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">Kebijakan Privasi</a>
         </p>
-    </div>  
+    </div>
 </footer>
 
 <script src="js/site.js"></script>
+<script src="js/gallery.js"></script>
 </body>
 </html>
