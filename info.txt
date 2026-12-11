@@ -1,0 +1,11 @@
+Final Project – Responsive Website with Tailwind CSS
+Name	: Welliam Jonathan Junior Takaria
+NIM	: 2581024
+Faculty	: Information Technology
+Major	: Informatics Engineering
+
+
+GitHub Repository URL		: https://github.com/welliam-2581024/welliamt.site
+Live Vercel URL			: https://welliamtsite-mifvjq87j-welliam.vercel.app/
+Approved original homepage URL	: https://otoklix.com/
+Custom Domain Name		: https://www.welliamt.site/

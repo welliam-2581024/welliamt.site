@@ -126,7 +126,176 @@
     </div>
 </footer>
 
-<script src="js/site.js"></script>
-<script src="js/posts.js"></script>
+<script>
+    // ===== site.js =====
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+
+    const kampusBtn = document.getElementById('kampus-btn');
+    const kampusItem = kampusBtn ? kampusBtn.closest('li') : null;
+
+    function setKampus(open) {
+        if (!kampusItem) return;
+        kampusItem.dataset.open = String(open);
+        kampusBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    if (kampusBtn) {
+        kampusBtn.addEventListener('click', () => setKampus(kampusItem.dataset.open !== 'true'));
+
+        document.addEventListener('click', e => {
+            if (!kampusItem.contains(e.target)) setKampus(false);
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && kampusItem.dataset.open === 'true') {
+                setKampus(false);
+                kampusBtn.focus();
+            }
+        });
+    }
+
+    menuBtn.addEventListener('click', () => {
+        const open = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!open));
+        menu.classList.toggle('hidden');
+        if (open) setKampus(false);
+    });
+
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        if (window.innerWidth < 768) {
+            menu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            setKampus(false);
+        }
+    }));
+
+    (function () {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+        const style = document.createElement('style');
+        style.textContent = `
+            html .reveal {
+                opacity: 0;
+                transform: translateY(28px);
+                transition: opacity .7s ease, transform .7s ease;
+                transition-delay: var(--reveal-delay, 0ms);
+            }
+            html .reveal.is-visible,
+            html .is-visible > .reveal {
+                opacity: 1;
+                transform: none;
+            }`;
+        document.head.appendChild(style);
+
+        const skip = el =>
+            el.classList.contains('hidden') ||
+            el.matches('[role="status"], [role="alert"], [aria-live], script, template');
+
+        const isGroup = el =>
+            el.children.length >= 2 &&
+            (el.matches('ul, ol') || [...el.classList].some(c => c === 'grid' || c === 'flex' || c.startsWith('space-y')));
+
+        const finish = (el, delay) => setTimeout(() => {
+            el.classList.remove('reveal', 'is-visible');
+            el.style.removeProperty('--reveal-delay');
+        }, delay + 800);
+
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                el.classList.add('is-visible');
+                obs.unobserve(el);
+
+                if (el.dataset.revealGroup) {
+                    [...el.children].forEach((child, i) => finish(child, Math.min(i, 6) * 100));
+                } else {
+                    finish(el, 0);
+                }
+            });
+        }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+
+        document.querySelectorAll('main section').forEach(section => {
+            [...section.children].forEach(child => {
+                if (skip(child)) return;
+
+                if (isGroup(child)) {
+                    [...child.children].forEach((item, i) => {
+                        if (skip(item)) return;
+                        item.classList.add('reveal');
+                        item.style.setProperty('--reveal-delay', `${Math.min(i, 6) * 100}ms`);
+                    });
+                    child.dataset.revealGroup = 'true';
+                    observer.observe(child);
+                } else {
+                    child.classList.add('reveal');
+                    observer.observe(child);
+                }
+            });
+        });
+    })();
+</script>
+<script>
+    // ===== posts.js =====
+    const NIM = '2581024';
+    const lastTwo = parseInt(NIM.slice(-2), 10);
+    const postId = lastTwo === 0 ? 100 : lastTwo;
+    const url = `https://jsonplaceholder.typicode.com/posts/${postId}`;
+
+    const stateBox = document.getElementById('post-state');
+    const card = document.getElementById('post-card');
+
+    function showLoading() {
+        card.classList.add('hidden');
+        stateBox.innerHTML = `
+            <div class="flex items-center gap-3 rounded-xl bg-blue-50 px-5 py-4 text-[#0033B8]">
+                <span aria-hidden="true" class="h-5 w-5 animate-spin rounded-full border-2 border-[#0033B8] border-t-transparent motion-reduce:animate-none"></span>
+                <span>Loading post number ${postId}...</span>
+            </div>`;
+    }
+
+    function showError(message) {
+        card.classList.add('hidden');
+        stateBox.innerHTML = `
+            <div role="alert" class="rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-red-700">
+                <p class="font-semibold">Unable to display the data.</p>
+                <p class="mt-1 text-sm"></p>
+                <button type="button" id="retry" class="mt-4 rounded-md bg-[#0033B8] px-4 py-2 text-sm font-semibold text-white transition duration-300 hover:bg-[#002590] focus-visible:ring-2 focus-visible:ring-[#0033B8] focus-visible:ring-offset-2 focus-visible:outline-none">Try again</button>
+            </div>`;
+        stateBox.querySelector('p.text-sm').textContent = message;
+        document.getElementById('retry').addEventListener('click', loadPost);
+    }
+
+    function showPost(post) {
+        stateBox.innerHTML = '';
+        document.getElementById('post-id').textContent = post.id;
+        document.getElementById('post-title').textContent = post.title;
+        document.getElementById('post-body').textContent = post.body;
+        document.getElementById('post-user').textContent = post.userId;
+        const link = document.getElementById('post-url');
+        link.textContent = url;
+        link.href = url;
+        card.classList.remove('hidden');
+    }
+
+    async function loadPost() {
+        showLoading();
+        try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`The server responded with status ${res.status}.`);
+            const post = await res.json();
+            if (!post || !post.id) throw new Error('No post was returned for this number.');
+            showPost(post);
+        } catch (err) {
+            showError(err instanceof TypeError
+                ? 'Unable to connect to the server. Please check your internet connection.'
+                : err.message);
+        }
+    }
+
+    loadPost();
+</script>
 </body>
 </html>

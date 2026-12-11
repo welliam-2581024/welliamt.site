@@ -199,7 +199,197 @@
     </div>
 </footer>
 
-<script src="js/site.js"></script>
-<script src="js/contact.js"></script>
+<script>
+    // ===== site.js =====
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+
+    const kampusBtn = document.getElementById('kampus-btn');
+    const kampusItem = kampusBtn ? kampusBtn.closest('li') : null;
+
+    function setKampus(open) {
+        if (!kampusItem) return;
+        kampusItem.dataset.open = String(open);
+        kampusBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    if (kampusBtn) {
+        kampusBtn.addEventListener('click', () => setKampus(kampusItem.dataset.open !== 'true'));
+
+        document.addEventListener('click', e => {
+            if (!kampusItem.contains(e.target)) setKampus(false);
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && kampusItem.dataset.open === 'true') {
+                setKampus(false);
+                kampusBtn.focus();
+            }
+        });
+    }
+
+    menuBtn.addEventListener('click', () => {
+        const open = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!open));
+        menu.classList.toggle('hidden');
+        if (open) setKampus(false);
+    });
+
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        if (window.innerWidth < 768) {
+            menu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            setKampus(false);
+        }
+    }));
+
+    (function () {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+        const style = document.createElement('style');
+        style.textContent = `
+            html .reveal {
+                opacity: 0;
+                transform: translateY(28px);
+                transition: opacity .7s ease, transform .7s ease;
+                transition-delay: var(--reveal-delay, 0ms);
+            }
+            html .reveal.is-visible,
+            html .is-visible > .reveal {
+                opacity: 1;
+                transform: none;
+            }`;
+        document.head.appendChild(style);
+
+        const skip = el =>
+            el.classList.contains('hidden') ||
+            el.matches('[role="status"], [role="alert"], [aria-live], script, template');
+
+        const isGroup = el =>
+            el.children.length >= 2 &&
+            (el.matches('ul, ol') || [...el.classList].some(c => c === 'grid' || c === 'flex' || c.startsWith('space-y')));
+
+        const finish = (el, delay) => setTimeout(() => {
+            el.classList.remove('reveal', 'is-visible');
+            el.style.removeProperty('--reveal-delay');
+        }, delay + 800);
+
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                el.classList.add('is-visible');
+                obs.unobserve(el);
+
+                if (el.dataset.revealGroup) {
+                    [...el.children].forEach((child, i) => finish(child, Math.min(i, 6) * 100));
+                } else {
+                    finish(el, 0);
+                }
+            });
+        }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+
+        document.querySelectorAll('main section').forEach(section => {
+            [...section.children].forEach(child => {
+                if (skip(child)) return;
+
+                if (isGroup(child)) {
+                    [...child.children].forEach((item, i) => {
+                        if (skip(item)) return;
+                        item.classList.add('reveal');
+                        item.style.setProperty('--reveal-delay', `${Math.min(i, 6) * 100}ms`);
+                    });
+                    child.dataset.revealGroup = 'true';
+                    observer.observe(child);
+                } else {
+                    child.classList.add('reveal');
+                    observer.observe(child);
+                }
+            });
+        });
+    })();
+</script>
+<script>
+    // ===== contact.js =====
+    const form = document.getElementById('reg-form');
+    const summary = document.getElementById('form-summary');
+    const status = document.getElementById('form-status');
+
+    const val = id => document.getElementById(id).value.trim();
+
+    const rules = {
+        nama: () => val('nama') ? '' : 'Full name is required.',
+        nim: () => val('nim') ? '' : 'Student ID (NIM) is required.',
+        email: () => {
+            const v = val('email');
+            if (!v) return 'Email address is required.';
+            return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Invalid email format. Example: name@email.com';
+        },
+        fakultas: () => val('fakultas') ? '' : 'Please select a major.',
+        lahir: () => {
+            const v = val('lahir');
+            if (!v) return 'Date of birth is required.';
+            return new Date(v) > new Date() ? 'Date of birth cannot be in the future.' : '';
+        },
+        gender: () => form.querySelector('input[name="gender"]:checked') ? '' : 'Please select a gender.',
+        alamat: () => val('alamat') ? '' : 'Address is required.',
+        telepon: () => {
+            const v = val('telepon');
+            if (!v) return 'Phone number is required.';
+            if (!/^\d+$/.test(v)) return 'Phone number may only contain digits (no spaces, + or -).';
+            if (v.length < 10) return 'Phone number must be at least 10 digits.';
+            if (v.length > 15) return 'Phone number must be at most 15 digits.';
+            return '';
+        }
+    };
+
+    function showError(id, message) {
+        const err = document.getElementById(`err-${id}`);
+        err.textContent = message;
+        err.classList.toggle('hidden', !message);
+        if (id !== 'gender') document.getElementById(id).setAttribute('aria-invalid', message ? 'true' : 'false');
+    }
+
+    function clearAll() {
+        Object.keys(rules).forEach(id => showError(id, ''));
+        summary.classList.add('hidden');
+    }
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        status.classList.add('hidden');
+
+        const problems = [];
+        Object.entries(rules).forEach(([id, check]) => {
+            const message = check();
+            showError(id, message);
+            if (message) problems.push(id);
+        });
+
+        if (problems.length) {
+            summary.textContent = `The form cannot be submitted yet: ${problems.length} field${problems.length > 1 ? 's need' : ' needs'} fixing. See the red message below each field.`;
+            summary.classList.remove('hidden');
+            const first = problems[0];
+            (first === 'gender' ? form.querySelector('input[name="gender"]') : document.getElementById(first)).focus();
+            return;
+        }
+
+        summary.classList.add('hidden');
+        status.textContent = 'Validation successful. This is a demo form, so no data was sent or stored.';
+        status.classList.remove('hidden');
+        form.reset();
+        status.focus();
+    });
+
+    ['input', 'change'].forEach(type => form.addEventListener(type, e => {
+        const id = e.target.name === 'gender' ? 'gender' : e.target.id;
+        if (rules[id] && !document.getElementById(`err-${id}`).classList.contains('hidden')) {
+            showError(id, rules[id]());
+        }
+    }));
+
+    form.addEventListener('reset', clearAll);
+</script>
 </body>
 </html>
