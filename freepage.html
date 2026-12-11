@@ -51,17 +51,15 @@
 </header>
 
 <main id="main">
-    <!-- ================= PROJECT (kiri: gambar, kanan: penjelasan) ================= -->
     <section id="project" aria-labelledby="judul-project" class="bg-[#F3F5FB] px-4 py-12 md:px-10 lg:px-28 lg:py-16">
         <h1 id="judul-project" class="inline-block rounded-xl bg-[#0033B8] px-5 py-2 text-2xl font-extrabold uppercase text-white md:px-6 md:text-4xl">My Project</h1>
 
         <div class="mt-8 grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-14">
 
-            <!-- Kiri: perbandingan website asli (atas) dan hasil buatan saya (bawah) -->
             <div class="min-w-0 space-y-5">
                 <figure>
                     <div class="aspect-video overflow-hidden rounded-2xl border border-[#ececf2] bg-gradient-to-br from-slate-200 to-slate-300 shadow-md">
-                        <img src="images/OTOKLIX-original.png" alt="Screenshot halaman utama website asli OTOKLIX" width="1280" height="720" loading="lazy" class="h-full w-full object-cover object-top">
+                        <img src="images/otoklix-original.png" alt="Screenshot halaman utama website asli OTOKLIX" width="1280" height="720" loading="lazy" class="h-full w-full object-cover object-top">
                     </div>
                     <figcaption class="mt-2 flex items-center gap-2 text-sm font-semibold text-[#4b4b6b]">
                         <span class="rounded-full bg-slate-200 px-3 py-1 text-xs text-slate-700">Before</span>
@@ -70,7 +68,7 @@
                 </figure>
                 <figure>
                     <div class="aspect-video overflow-hidden rounded-2xl border border-[#ececf2] bg-gradient-to-br from-blue-100 to-orange-100 shadow-md">
-                        <img src="images/OTOKLIX-recreation.png" alt="Screenshot halaman utama website OTOKLIX buatan saya" width="1280" height="720" loading="lazy" class="h-full w-full object-cover object-top">
+                        <img src="images/otoklix-recreation.png" alt="Screenshot halaman utama website OTOKLIX buatan saya" width="1280" height="720" loading="lazy" class="h-full w-full object-cover object-top">
                     </div>
                     <figcaption class="mt-2 flex items-center gap-2 text-sm font-semibold text-[#4b4b6b]">
                         <span class="rounded-full bg-[#0033B8] px-3 py-1 text-xs text-white">After</span>
@@ -79,7 +77,6 @@
                 </figure>
             </div>
 
-            <!-- Kanan: penjelasan proyek -->
             <article class="rounded-2xl border border-[#ececf2] bg-white p-6 shadow-sm md:p-8">
                 <h3 class="text-xl font-bold text-[#C24100]">OTOKLIX Website Recreation</h3>
                 <p class="mt-4 leading-8 tracking-wide text-[#4b4b6b] md:text-lg">For my Web Programming 1 final project, I recreated the OTOKLIX website from scratch. I used HTML and Tailwind CSS for the layout, and JavaScript to make it interactive. The whole site is responsive, so it works on both desktop and mobile.</p>
@@ -106,7 +103,6 @@
         </div>
     </section>
 
-    <!-- ================= GALERI (kiri) + KETERANGAN (kanan) ================= -->
     <section id="galeri" aria-labelledby="judul-galeri" class="px-4 py-12 md:px-10 lg:px-28 lg:py-16">
         <h2 id="judul-galeri" class="inline-block rounded-xl bg-[#0033B8] px-5 py-2 text-2xl font-extrabold uppercase text-white md:px-6 md:text-4xl">Gallery</h2>
 
@@ -153,7 +149,6 @@
                 </div>
             </div>
 
-            <!-- Kanan: satu keterangan untuk seluruh galeri -->
             <article class="rounded-2xl border border-[#ececf2] p-6 shadow-sm md:p-8">
                 <h3 class="text-xl font-bold text-[#0033B8]">Description</h3>
                 <p class="mt-4 leading-8 tracking-wide text-[#4b4b6b] md:text-lg">These are some moments with the people who make my college life more fun. Some of them are my IT friends, the classmates I study, code, and work on projects with. The others are my circle friends, the ones I hang out with outside of class. I picked these photos because they remind me that learning feels a lot easier when you have good people around you.</p>
@@ -161,13 +156,11 @@
         </div>
     </section>
 
-    <!-- ================= VIDEO (kiri: slider 2 video) + KETERANGAN (kanan) ================= -->
     <section id="video" aria-labelledby="judul-video" class="bg-[#F3F5FB] px-4 py-12 md:px-10 lg:px-28 lg:py-16">
         <h2 id="judul-video" class="inline-block rounded-xl bg-[#0033B8] px-5 py-2 text-2xl font-extrabold uppercase text-white md:px-6 md:text-4xl">Video</h2>
 
         <div class="mt-8 grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-14">
 
-            <!-- Kiri: slider video (geser, atau pakai tombol panah / titik di bawahnya) -->
             <div role="group" aria-roledescription="carousel" aria-label="Video" class="min-w-0">
                 <ul id="video-track" tabindex="0" aria-label="Video, geser untuk melihat video lainnya"
                     class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-2xl shadow-md [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:ring-offset-2 focus-visible:outline-none">
@@ -185,7 +178,6 @@
                     </li>
                 </ul>
 
-                <!-- Tombol & titik ada di bawah video supaya tidak menutupi tombol play -->
                 <div class="mt-4 flex items-center justify-center gap-4">
                     <button id="video-prev" type="button" aria-label="Video sebelumnya" class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-700 shadow-md transition duration-300 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#002EB4] focus-visible:outline-none">
                         <svg aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
@@ -197,7 +189,6 @@
                 </div>
             </div>
 
-            <!-- Kanan: keterangan, berganti otomatis sesuai video yang sedang tampil -->
             <article aria-live="polite" class="rounded-2xl border border-[#ececf2] bg-white p-6 shadow-sm md:p-8">
                 <div data-video-desc>
                     <h3 class="text-xl font-bold text-[#C24100]">Group 8: Smart Classroom Development</h3>
@@ -272,7 +263,6 @@
 </footer>
 
 <script>
-    // ===== site.js =====
     const menuBtn = document.getElementById('menu-btn');
     const menu = document.getElementById('menu');
 
@@ -383,8 +373,6 @@
     })();
 </script>
 <script>
-    // ===== gallery.js =====
-    // Galeri: satu foto tampil sekaligus, bisa digeser atau dipindah dengan tombol
     const track = document.getElementById('gallery-track');
     const slides = [...track.children];
     const dots = document.getElementById('gallery-dots');
@@ -392,7 +380,6 @@
 
     const goTo = i => track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
 
-    // Titik indikator (klik untuk pindah ke foto tertentu)
     slides.forEach((_, i) => {
         const b = document.createElement('button');
         b.type = 'button';
@@ -402,7 +389,6 @@
         dots.appendChild(b);
     });
 
-    // Perbarui titik sesuai foto yang sedang terlihat
     function update() {
         index = Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
         [...dots.children].forEach((b, n) => {
@@ -417,14 +403,11 @@
     document.getElementById('gallery-prev').addEventListener('click', () => goTo((index - 1 + slides.length) % slides.length));
     document.getElementById('gallery-next').addEventListener('click', () => goTo((index + 1) % slides.length));
 
-    // Saat ukuran layar berubah, tetap di foto yang sama
     window.addEventListener('resize', () => track.scrollTo({ left: index * track.clientWidth, behavior: 'instant' }));
 
     update();
 </script>
 <script>
-    // ===== video.js =====
-    // Slider video: satu video tampil sekaligus, bisa digeser atau dipindah dengan tombol/titik
     const videoTrack = document.getElementById('video-track');
     const videoSlides = [...videoTrack.children];
     const videoDots = document.getElementById('video-dots');
@@ -433,7 +416,6 @@
 
     const goToVideo = i => videoTrack.scrollTo({ left: i * videoTrack.clientWidth, behavior: 'smooth' });
 
-    // Hentikan video yang tidak sedang tampil (file video sendiri maupun YouTube)
     function pauseOthers(active) {
         videoSlides.forEach((slide, n) => {
             if (n === active) return;
@@ -444,7 +426,6 @@
         });
     }
 
-    // Titik indikator
     videoSlides.forEach((_, i) => {
         const b = document.createElement('button');
         b.type = 'button';
@@ -467,7 +448,6 @@
             b.setAttribute('aria-current', n === i ? 'true' : 'false');
         });
 
-        // Keterangan di kanan ikut berganti
         videoDescs.forEach((d, n) => d.hidden = n !== i);
     }
 
@@ -475,7 +455,6 @@
     document.getElementById('video-prev').addEventListener('click', () => goToVideo((videoIndex - 1 + videoSlides.length) % videoSlides.length));
     document.getElementById('video-next').addEventListener('click', () => goToVideo((videoIndex + 1) % videoSlides.length));
 
-    // Saat ukuran layar berubah, tetap di video yang sama
     window.addEventListener('resize', () => videoTrack.scrollTo({ left: videoIndex * videoTrack.clientWidth, behavior: 'instant' }));
 
     updateVideo();
